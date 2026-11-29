@@ -1,766 +1,652 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Shell Abbreviations :: docs.dt.in.th</title>
-    <link rel="canonical" href="https://docs.dt.in.th/dotfiles/abbr.html">
-    <meta name="page-spec" content="dotfiles::abbr.adoc">
-    <meta name="generator" content="Antora 3.0.1">
-    <link rel="prev" href="index.html">
-    <link rel="next" href="testing.html">
-    <link rel="stylesheet" href="../_/css/site.css">
-    <meta property="og:image" content="https://ss.dt.in.th/api/screenshots/docs-dotfiles__abbr.png">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-4343503-11"></script>
-    <script>function gtag(){dataLayer.push(arguments)};window.dataLayer=window.dataLayer||[];gtag('js',new Date());gtag('config','UA-4343503-11')</script>
-    <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADABAMAAACg8nE0AAAAGFBMVEUAAADd/3XZ/3LY/XHY/XDX/XDX/HDX/HBGVehjAAAAB3RSTlMAFThdhLvo4ZXzLQAAArdJREFUeAHs18Fu00AQxnHHCeGaA9DrSgi4Wgjo1YhSrgWwfI1L5b3S1t7v9TnshZWIs/buXygovwfw1DPzTdwi2urlVdP3Ut83V293RWblu8bqD675ZHI+/rP+4ocBHk+UeG91kPue/udfa9Jd4ks8szrCfUxqjyIktOmDovwsllldK9Ldjn2+r8A931cA+p82h1ea6dvM/ddss/KwtprNVTMG3GqBMX7Qr7XIbRFpo4VqskG+SVyDvFu0QbFNapVgLI56riRfYyeMzfmFEnXFpNIqkTPUikataqkMDPUCEa+wssrA7bgV8jomAxFZeKJMboArFBiBMxpzVN8omwdsRyc21Y+YHPMXZTQQZyhggBQHOiYEE1FYK7OK7ZDUcTvkDeAOeQZI2UTWLpXd4+E7BNyjjQA1t6Rexy2pN4QjQIewkdghbIXYkykIk2CFcMCpDlXcIQrP0YUg92DMgqhZCZ1yKYzBchxkeSvMHstxkOVWmJFdIsnBSyQZdomkGrpEwTV6KtAv/78f5wE6dcG5ayU2CEKhMfBBWAtVsTmTajZn0g1fYCvUvrgQ6p68FP5WXAr1yJ4iaeALtEKNfAErlDte4FxAsP+ggBXr32/RucDpX9PT/0Xjf/Txzxb8wwv/dDz9r+vftdyBAAAAAMIwf+tRDKP66wGkR6geAnuM/UG8Vwm9DOl1Ti+keqXWS8Fea/5idlbLvRzv9X4fKPbE8keiP3P9oe5PjX8s/XPvH6z/5N6hgY49fHCjoycdnun4zweYOoLVIbKPwXWQr6OIH6bsOGgHWj+S26HijkV/sLuj6R+u73pAFxy+otElk6/JdNHnq0pXtgq6WBDetrLXpcOtTXbx86urX779+vAXoL/C/SX0r9H/I4B/ZfDPGP6dxD/E+Jce/5Tk36r8Y5h/bfPPefq9EI9VRTu5xbU5AAAAAElFTkSuQmCC">
-  </head>
-  <body class="article">
-<header class="header">
-  <nav class="navbar">
-    <div class="navbar-brand">
-      <a class="navbar-item title" href="https://docs.dt.in.th/home/index.html">docs.dt.in.th</a>
-      <button class="navbar-burger" data-target="topbar-nav">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-    <div id="topbar-nav" class="navbar-menu">
-      <div class="navbar-end">
-        <div class="navbar-item search hide-for-print">
-          <div id="search" class="field has-filter">
-            <input class="query" type="text" placeholder="Search the docs">
-            <label class="filter checkbox">
-              <input type="checkbox" data-facet-filter="component:dotfiles"> In this project
-            </label>
-          </div>
-        </div>
 
-        <a class="navbar-item" href="https://github.com/dtinth/dotfiles" target="_blank" rel="noopener">
-          <span class="icon"><img src="../_/img/octicons-16.svg#view-mark-github"></span>
-        </a>
-      </div>
-    </div>
-  </nav>
-</header>
-<div class="body">
-<div class="nav-container">
-  <aside class="nav">
-    <div class="panels">
-<div class="nav-panel-menu is-active is-loading" data-panel="menu">
-  <nav class="nav-menu">
-    <button class="nav-menu-toggle" title="Toggle expand/collapse all"></button>
-    <h3 class="title"><a href="index.html">dotfiles</a></h3>
-<ul class="nav-list">
-  <li class="nav-item" data-depth="0">
-<ul class="nav-list">
-  <li class="nav-item" data-depth="1">
-    <a class="nav-link" href="index.html">dotfiles</a>
-  </li>
-  <li class="nav-item is-current-url" data-depth="1">
-    <a class="nav-link" href="abbr.html">Shell Abbreviations</a>
-  </li>
-  <li class="nav-item" data-depth="1">
-    <a class="nav-link" href="testing.html">Testing</a>
-  </li>
-</ul>
-  </li>
-</ul>
-  </nav>
-  <script>
-;(function () {
-  var panel = document.querySelector('.nav-panel-menu')
-  var page
-  var hash = window.location.hash
-  if (hash) {
-    if (~hash.indexOf('%')) hash = decodeURIComponent(hash)
-    if (~hash.indexOf('"')) hash = hash.replace(/(?=")/g, '\\')
-    var link = panel.querySelector('.nav-link[href="' + hash + '"]')
-    if (link) page = link.parentNode
-    else if ((page = panel.querySelector('.is-current-url'))) page.classList.add('is-provisional')
-  } else {
-    page = panel.querySelector('.is-current-url')
-  }
-  if (page) {
-    var ancestor = page
-    while ((ancestor = ancestor.parentNode) && ancestor !== panel) {
-      if (ancestor.className === 'nav-item') ancestor.classList.add('is-current-path', 'is-active')
-    }
-    page.classList.add('is-current-page', 'is-active')
-    if (panel.scrollHeight > panel.clientHeight) {
-      var panelRect = panel.getBoundingClientRect()
-      var linkRect = page.querySelector('.nav-link').getBoundingClientRect()
-      panel.scrollTop += Math.round(linkRect.top - panelRect.top - (panelRect.height - linkRect.height) * 0.5)
-    }
-  } else {
-    panel.scrollTop = 0
-  }
-  panel.classList.remove('is-loading')
-})()
-  </script>
-</div>
-<div class="nav-panel-explore" data-panel="explore">
-  <div class="context">
-    <span class="title">dotfiles</span>
-    <span class="version"></span>
-  </div>
-  <ul class="components">
-    <li class="component">
-      <a class="title" href="../encrypted/index.html">@dtinth/encrypted</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../google-sign-in-controller/index.html">@dtinth/google-sign-in-controller</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../osa/index.html">@dtinth/osa</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../chain/index.html">@spacet.me/chain</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../api-documenter-yaml-to-antora-asciidoc/index.html">api-documenter-yaml-to-antora-asciidoc</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../apiref/index.html">apiref</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../cmdpal/index.html">cmdpal</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../create-excalidraw-svg/index.html">create-excalidraw-svg</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../docs/index.html">docs.dt.in.th</a>
-    </li>
-    <li class="component is-current">
-      <a class="title" href="index.html">dotfiles</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../chordbook/index.html">dtinth’s interactive chordbook</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../dtinth.tools-android/index.html">dtinth’s Tools (Android App)</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../fresh-app-factory/index.html">Fresh App Factory</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../gh-invite/index.html">gh invite</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../gh-run-watch/index.html">gh run-watch</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../home/index.html">Home</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../jamcaster/index.html">jamcaster</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../midi-monitor/index.html">midi-monitor</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../obtain-github-app-installation-access-token/index.html">obtain-github-app-installation-access-token</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../shell-tester/index.html">shell-tester</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../tkt/index.html">tkt</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../twindtinth/index.html">twindtinth</a>
-    </li>
-    <li class="component">
-      <a class="title" href="../webmidicon/index.html">WebMIDICon</a>
-    </li>
-  </ul>
-</div>
-    </div>
-  </aside>
-</div>
-<main class="article">
-<div class="toolbar" role="navigation">
-<button class="nav-toggle"></button>
-  <a href="../home/index.html" class="home-link" title="Home"></a>
-<nav class="breadcrumbs" aria-label="breadcrumbs">
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Shell Abbreviations &#8212; dotfiles  documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=bcd208e0" />
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Testing" href="testing.html" />
+    <link rel="prev" title="dotfiles" href="index.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="_static/toctree.js"></script>
+  <script src="_static/searchtools.js"></script>
+  <script src="_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="index.html" class="thdocs-header-logo">
+    dotfiles  documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
   <ul>
-    <li><a href="index.html">dotfiles</a></li>
-    <li><a href="abbr.html">Shell Abbreviations</a></li>
+    <li><a href="index.html">dotfiles  documentation</a></li>
+    <li aria-current="page">Shell Abbreviations</li>
   </ul>
 </nav>
-  <div class="edit-this-page"><a href="https://github.com/dtinth/dotfiles/edit/master/docs/modules/ROOT/pages/abbr.adoc">Edit this Page</a></div>
-  </div>
-  <div class="content">
-<article class="doc">
-<h1 class="page">Shell Abbreviations</h1>
-<div class="paragraph">
+<main class="prose">
+<section id="shell-abbreviations">
+<h1>Shell Abbreviations<a class="headerlink" href="#shell-abbreviations" title="Link to this heading">¶</a></h1>
+<!-- Generated by docs/scripts/update-abbr.js. Do not edit by hand. -->
 <p>Shell abbreviations come from these sources:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><a href="https://github.com/jhillyerd/plugin-git">jhillyerd/plugin-git</a></p>
-</li>
-<li>
-<p><a href="https://github.com/dtinth/dotfiles/blob/master/fish/conf.d/abbreviations.fish">abbreviations.fish</a></p>
-</li>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/jhillyerd/plugin-git">jhillyerd/plugin-git</a></p></li>
+<li><p><a class="reference external" href="https://github.com/dtinth/dotfiles/blob/main/fish/conf.d/abbreviations.fish">abbreviations.fish</a></p></li>
 </ul>
-</div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 75%;">
-<col style="width: 25%;">
-</colgroup>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th class="tableblock halign-left valign-top">Expansion</th>
-<th class="tableblock halign-left valign-top">Name</th>
+<tr class="row-odd"><th class="head"><p>Expansion</p></th>
+<th class="head"><p>Name</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>docker-compose exec</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dcx</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>docker-compose logs --tail=100 --follow --timestamps</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dcl</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>docker-compose up --detach</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dcu</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>g</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git add</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ga</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git add --all</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gaa</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git add --patch</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gapa</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git apply</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gap</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git bisect</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gbs</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git bisect bad</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gbsb</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git bisect good</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gbsg</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git bisect reset</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gbsr</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git bisect start</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gbss</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git blame -b -w</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gbl</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git branch -a -v</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gba</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git branch -a -v --no-merged</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gban</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git branch -d</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gbd</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git branch -D</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gbD</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git branch -vv</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gb</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git checkout</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gco</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git checkout -b</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcb</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git checkout (__git.default_branch)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcom</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git checkout develop</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcod</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git cherry-pick</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcp</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git cherry-pick --abort</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcpa</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git cherry-pick --continue</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcpc</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git clean -dfx</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gclean!</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git clean -di</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gclean</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git clone</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcl</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit --fixup</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcfx</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -a -m</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcam</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -a -v --no-verify</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcav</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -a -v --no-verify --amend</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcav!</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -m</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcm</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -S -a -m</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gscam</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -v</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gc</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -v --amend</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gc!</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -v --no-edit --amend</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcn!</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -v --no-verify</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcv</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -v -a</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gca</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -v -a --amend</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gca!</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git commit -v -a --no-edit --amend</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcan!</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git config --list</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcf</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git diff</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gd</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git diff --cached</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gdca</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git diff --stat</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gds</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git diff --stat --cached</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gdsc</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git diff --word-diff</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gdw</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git diff --word-diff --cached</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gdwc</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git difftool</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gdto</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git fetch</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gf</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git fetch --all --prune</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gfa</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git fetch origin</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gfo</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git fetch origin (__git.default_branch) --prune; and git merge FETCH_HEAD</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gfm</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git log --graph --decorate --all</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>glgga</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git log --graph --max-count=10</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>glgg</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git log --oneline --decorate --color</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>glo</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git log --oneline --decorate --color --graph</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>glog</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git log --oneline --decorate --color (__git.default_branch)..</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>glom</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git log --oneline --decorate --color develop..</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>glod</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git log --pretty=format:'%C(yellow)%h %Cred%ad %Cblue%an%Cgreen%d %Creset%s' --date=short</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gloo</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git log --stat --max-count=10</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>glg</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git merge</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gm</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git mergetool --no-prompt</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gmt</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git pull</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gl</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git pull --rebase</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>glr</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git pull --rebase</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gup</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git pull --rebase --autostash</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gupa</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git pull --rebase --autostash -v</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gupav</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git pull --rebase -v</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gupv</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git pull origin</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gll</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git push</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gp</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git push --force-with-lease</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gp!</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git push --force-with-lease origin</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gpo!</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git push --no-verify</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gpv</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git push --no-verify --force-with-lease</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gpv!</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git push origin</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gpo</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git push origin (__git.current_branch) --force-with-lease</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ggp!</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git push origin (__git.current_branch) --set-upstream</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gpu</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git rebase</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grb</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git rebase --abort</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grba</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git rebase --continue</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grbc</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git rebase --interactive</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grbi</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git rebase --skip</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grbs</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git rebase (__git.default_branch)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grbm</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git rebase (__git.default_branch) --interactive</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grbmi</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git rebase (__git.default_branch) --interactive --autosquash</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grbmia</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git remote -v</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grv</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git remote -vv</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gr</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git remote add</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gra</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git remote remove</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grrm</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git remote rename</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grmv</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git remote set-url</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grset</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git remote update</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grup</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git reset</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grh</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git reset --hard</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grhh</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git reset --hard; and git clean -dfx</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gclean!!</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git reset --patch</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grhpa</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git restore</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grs</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git restore --source</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grss</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git revert</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grev</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git rm</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grm</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git rm --cached</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>grmc</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git shortlog -sn</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gcount</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git show</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gsh</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git stash</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gsta</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git stash drop</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gstd</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git stash pop</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gstp</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git stash show --text</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gsts</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git status</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gst</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git status -s</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gss</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git submodule update</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gsu</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git submodule update --recursive</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gsur</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git submodule update --recursive --init</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gsuri</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git svn dcommit</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gsd</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git svn rebase</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gsr</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git switch</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gsw</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git switch --create</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gswc</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git tag -s</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gts</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git tag | sort -V</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gtv</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git update-index --assume-unchanged</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gignore</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git update-index --no-assume-unchanged</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gunignore</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>git whatchanged -p --abbrev-commit --pretty=medium</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gwch</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sudo journalctl --unit</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>jc</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>journalctl --user</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>jcu</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>npm run</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>r</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sudo systemctl</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sc</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>systemctl --user</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scu</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>yarn add</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ya</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>yarn add --dev</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>yad</code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a,</span> <span class="pre">hey</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hey</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a,</span> <span class="pre">hmm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hmm</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">exec</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dcx</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">logs</span> <span class="pre">--tail=100</span> <span class="pre">--follow</span> <span class="pre">--timestamps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dcl</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">up</span> <span class="pre">--detach</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dcu</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">exec</span> <span class="pre">fish</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ef</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gh</span> <span class="pre">run-watch</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rw</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ga</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gaa</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">--patch</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gapa</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">--update</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gau</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">apply</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gap</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">bisect</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gbs</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">bisect</span> <span class="pre">bad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gbsb</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">bisect</span> <span class="pre">good</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gbsg</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">bisect</span> <span class="pre">reset</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gbsr</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">bisect</span> <span class="pre">start</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gbss</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">blame</span> <span class="pre">-b</span> <span class="pre">-w</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gbl</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">--set-upstream-to=origin/(__git.current_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ggsup</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">-a</span> <span class="pre">-v</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gba</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">-a</span> <span class="pre">-v</span> <span class="pre">--no-merged</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gban</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">-d</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gbd</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">-D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gbD</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">-vv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gb</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gco</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">-b</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcb</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">(__git.default_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcom</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">(__git.develop_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcod</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">cherry-pick</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">cherry-pick</span> <span class="pre">--abort</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcpa</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">cherry-pick</span> <span class="pre">--continue</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcpc</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clean</span> <span class="pre">-dfx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gclean!</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clean</span> <span class="pre">-di</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gclean</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcl</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">--fixup</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcfx</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">--no-edit</span> <span class="pre">--amend</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcn!</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-a</span> <span class="pre">--no-edit</span> <span class="pre">--amend</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcan!</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-a</span> <span class="pre">-m</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcam</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-a</span> <span class="pre">-v</span> <span class="pre">--no-verify</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcav</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-a</span> <span class="pre">-v</span> <span class="pre">--no-verify</span> <span class="pre">--amend</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcav!</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-m</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcm</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-S</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-S</span> <span class="pre">--amend</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcs!</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-S</span> <span class="pre">-a</span> <span class="pre">-m</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gscam</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-v</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gc</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-v</span> <span class="pre">--amend</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gc!</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-v</span> <span class="pre">--no-verify</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-v</span> <span class="pre">-a</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gca</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-v</span> <span class="pre">-a</span> <span class="pre">--amend</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gca!</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--list</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcf</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gd</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--cached</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gdca</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--no-ext-diff</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gdg</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--stat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gds</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--stat</span> <span class="pre">--cached</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gdsc</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--word-diff</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gdw</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--word-diff</span> <span class="pre">--cached</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gdwc</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff-tree</span> <span class="pre">--no-commit-id</span> <span class="pre">--name-only</span> <span class="pre">-r</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gdt</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">difftool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gdto</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gf</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">--all</span> <span class="pre">--prune</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gfa</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">&amp;&amp;</span> <span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">origin/HEAD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">goh</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">origin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gfo</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">origin</span> <span class="pre">(__git.default_branch)</span> <span class="pre">--prune;</span> <span class="pre">and</span> <span class="pre">git</span> <span class="pre">merge</span> <span class="pre">FETCH_HEAD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gfm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">origin</span> <span class="pre">(__git.default_branch);</span> <span class="pre">and</span> <span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">FETCH_HEAD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grbom</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">origin</span> <span class="pre">(__git.default_branch);</span> <span class="pre">and</span> <span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">FETCH_HEAD</span> <span class="pre">--interactive</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grbomi</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">origin</span> <span class="pre">(__git.default_branch);</span> <span class="pre">and</span> <span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">FETCH_HEAD</span> <span class="pre">--interactive</span> <span class="pre">--autosquash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grbomia</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--graph</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glgg</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--graph</span> <span class="pre">--decorate</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glgga</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span> <span class="pre">--decorate</span> <span class="pre">--color</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glo</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span> <span class="pre">--decorate</span> <span class="pre">--color</span> <span class="pre">--graph</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glog</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span> <span class="pre">--decorate</span> <span class="pre">--color</span> <span class="pre">--graph</span> <span class="pre">--all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gloga</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span> <span class="pre">--decorate</span> <span class="pre">--color</span> <span class="pre">(__git.default_branch)..</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glom</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--oneline</span> <span class="pre">--decorate</span> <span class="pre">--color</span> <span class="pre">develop..</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glod</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--pretty=format:'%C(yellow)%h</span> <span class="pre">%Cred%ad</span> <span class="pre">%Cblue%an%Cgreen%d</span> <span class="pre">%Creset%s'</span> <span class="pre">--date=short</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gloo</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">--stat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glg</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span> <span class="pre">-p</span> <span class="pre">--abbrev-commit</span> <span class="pre">--pretty=medium</span> <span class="pre">--raw</span> <span class="pre">--no-merges</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gwch</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">merge</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">merge</span> <span class="pre">--abort</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gma</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">merge</span> <span class="pre">origin/(__git.default_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gmom</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">mergetool</span> <span class="pre">--no-prompt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gmt</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gl</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glr</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gup</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpr</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span> <span class="pre">--autostash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gupa</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span> <span class="pre">--autostash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpra</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span> <span class="pre">--autostash</span> <span class="pre">-v</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gupav</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span> <span class="pre">--autostash</span> <span class="pre">-v</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gprav</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span> <span class="pre">-v</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gupv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span> <span class="pre">-v</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gprv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span> <span class="pre">origin</span> <span class="pre">(__git.current_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ggu</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span> <span class="pre">origin</span> <span class="pre">(__git.default_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gprom</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase</span> <span class="pre">upstream</span> <span class="pre">(__git.default_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gprum</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase=interactive</span> <span class="pre">origin</span> <span class="pre">(__git.default_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpromi</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">--rebase=interactive</span> <span class="pre">upstream</span> <span class="pre">(__git.default_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gprumi</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">origin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gll</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">origin</span> <span class="pre">(__git.current_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ggl</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span> <span class="pre">origin</span> <span class="pre">(__git.current_branch);</span> <span class="pre">and</span> <span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">(__git.current_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ggpnp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">--force-with-lease</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gp!</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">--force-with-lease</span> <span class="pre">origin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpo!</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">--no-verify</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">--no-verify</span> <span class="pre">--force-with-lease</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpv!</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpo</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">--all;</span> <span class="pre">and</span> <span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">--tags</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpoat</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">(__git.current_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ggp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">(__git.current_branch)</span> <span class="pre">--force-with-lease</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ggp!</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">(__git.current_branch)</span> <span class="pre">--set-upstream</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gpu</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">(__git.current_branch)</span> <span class="pre">--set-upstream</span> <span class="pre">-o</span> <span class="pre">merge_request.create</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gmr</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">(__git.current_branch)</span> <span class="pre">--set-upstream</span> <span class="pre">-o</span> <span class="pre">merge_request.create</span> <span class="pre">-o</span> <span class="pre">merge_request.merge_when_pipeline_succeeds</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gmwps</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grb</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">--abort</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grba</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">--continue</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grbc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">--interactive</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grbi</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">--skip</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grbs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">(__git.default_branch)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grbm</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">(__git.default_branch)</span> <span class="pre">--interactive</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grbmi</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span> <span class="pre">(__git.default_branch)</span> <span class="pre">--interactive</span> <span class="pre">--autosquash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grbmia</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">-v</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">-vv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gr</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">add</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gra</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">prune</span> <span class="pre">origin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grpo</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">remove</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grrm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">rename</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grmv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">set-url</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grset</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">update</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grup</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">reset</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grh</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">reset</span> <span class="pre">--hard</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grhh</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">reset</span> <span class="pre">--hard;</span> <span class="pre">and</span> <span class="pre">git</span> <span class="pre">clean</span> <span class="pre">-dfx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gclean!!</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">reset</span> <span class="pre">--patch</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grhpa</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span> <span class="pre">--source</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grss</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span> <span class="pre">--staged</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grst</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">revert</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grev</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rm</span> <span class="pre">--cached</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grmc</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">shortlog</span> <span class="pre">-sn</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcount</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gsh</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">stash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gsta</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">stash</span> <span class="pre">drop</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gstd</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">stash</span> <span class="pre">list</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gstl</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">stash</span> <span class="pre">pop</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gstp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">stash</span> <span class="pre">show</span> <span class="pre">--text</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gsts</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gst</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span> <span class="pre">-s</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gss</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span> <span class="pre">-sb</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gsb</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">submodule</span> <span class="pre">update</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gsu</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">submodule</span> <span class="pre">update</span> <span class="pre">--recursive</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gsur</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">submodule</span> <span class="pre">update</span> <span class="pre">--recursive</span> <span class="pre">--init</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gsuri</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">svn</span> <span class="pre">dcommit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gsd</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">svn</span> <span class="pre">rebase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gsr</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">switch</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gsw</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">switch</span> <span class="pre">--create</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gswc</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">tag</span> <span class="pre">-s</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gts</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">tag</span> <span class="pre">|</span> <span class="pre">sort</span> <span class="pre">-V</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gtv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">update-index</span> <span class="pre">--assume-unchanged</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gignore</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">update-index</span> <span class="pre">--no-assume-unchanged</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gunignore</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">worktree</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gwt</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">worktree</span> <span class="pre">add</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gwta</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">worktree</span> <span class="pre">list</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gwtls</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">worktree</span> <span class="pre">lock</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gwtlo</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">worktree</span> <span class="pre">move</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gwtmv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">worktree</span> <span class="pre">prune</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gwtpr</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">worktree</span> <span class="pre">remove</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gwtrm</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">worktree</span> <span class="pre">unlock</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gwtulo</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">journalctl</span> <span class="pre">--unit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jc</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">journalctl</span> <span class="pre">--user</span> <span class="pre">--unit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jcu</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pnpm</span> <span class="pre">exec</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pnpm</span> <span class="pre">run</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">systemctl</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sc</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">--user</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scu</span></code></p></td>
 </tr>
 </tbody>
 </table>
-<nav class="pagination">
-  <span class="prev"><a href="index.html">dotfiles</a></span>
-  <span class="next"><a href="testing.html">Testing</a></span>
-</nav>
-</article>
-  </div>
+</section>
+
 </main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="index.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">dotfiles</div>
+  </a>
+  <a href="testing.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Testing</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Shell Abbreviations</a></li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Shell Abbreviations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+</ul>
 </div>
-<footer class="footer">
-  <div class="footer-main">
+    </thdocs-tree>
+    <a href="_static/dotfiles.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
   </div>
-  <div class="footer-legal">
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
   </div>
-  <div class="footer-thanks">
-    <p>Authored in AsciiDoc.<br>Produced by <a href="https://antora.org" target="_blank" rel="noopener">Antora</a> and <a href="https://asciidoctor.org" target="_blank" rel="noopener">Asciidoctor</a>.</p>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
   </div>
-</footer>
-<script id="site-script" src="../_/js/site.js" data-ui-root-path="../_"></script>
-<script async src="../_/js/vendor/highlight.js"></script>
-<script async id="search-script" src="../_/js/vendor/docsearch.js" data-api-key="278c4ad88267bfd2215c78b29c281c92" data-index-name="dt" data-stylesheet="../_/css/vendor/docsearch.css"></script>
   </body>
 </html>
