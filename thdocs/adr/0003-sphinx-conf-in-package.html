@@ -7,7 +7,7 @@
 
     <title>Sphinx is invoked with a conf.py shipped inside the thdocs package &#8212; thdocs 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
-    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=db70e5da" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=bcd208e0" />
     <script src="../_static/documentation_options.js?v=01f34227"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -52,7 +52,7 @@
 </nav>
 <main class="prose">
 <section id="sphinx-is-invoked-with-a-conf-py-shipped-inside-the-thdocs-package">
-<h1>Sphinx is invoked with a <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> shipped inside the thdocs package<a class="headerlink" href="#sphinx-is-invoked-with-a-conf-py-shipped-inside-the-thdocs-package" title="Link to this heading">¶</a></h1>
+<span id="sphinx-is-invoked-with-a-confpy-shipped-inside-the-thdocs-package"></span><h1>Sphinx is invoked with a <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> shipped inside the thdocs package<a class="headerlink" href="#sphinx-is-invoked-with-a-conf-py-shipped-inside-the-thdocs-package" title="Link to this heading">¶</a></h1>
 <p><strong>Context.</strong> Sphinx requires a <code class="docutils literal notranslate"><span class="pre">confdir</span></code> containing a <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>. thdocs needs to invoke Sphinx without exposing Sphinx config to users.</p>
 <p><strong>Decision.</strong> thdocs ships a static <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> inside its own Python package (e.g. <code class="docutils literal notranslate"><span class="pre">src/thdocs/sphinx/conf.py</span></code>). The CLI invokes Sphinx with <code class="docutils literal notranslate"><span class="pre">-c</span> <span class="pre">&lt;thdocs-pkg&gt;/sphinx</span></code>, passing the user’s project root via the <code class="docutils literal notranslate"><span class="pre">THDOCS_PROJECT</span></code> env var. The shipped <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> reads <code class="docutils literal notranslate"><span class="pre">&lt;project&gt;/thdocs.toml</span></code> at config time and translates fields into Sphinx settings (project, author, extensions, theme path, static path).</p>
 <p><strong>Why.</strong> This is the most idiomatic Sphinx integration: <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> is <em>designed</em> to be Python that reads its environment. It keeps the user’s project free of Sphinx config files, and stays fully compatible with <code class="docutils literal notranslate"><span class="pre">sphinx-autobuild</span></code> (which <code class="docutils literal notranslate"><span class="pre">thdocs</span> <span class="pre">dev</span></code> relies on).</p>
@@ -135,7 +135,7 @@
     
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Thai Pangsakulyanont.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </div>
   </body>

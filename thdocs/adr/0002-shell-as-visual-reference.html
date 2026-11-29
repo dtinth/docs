@@ -7,7 +7,7 @@
 
     <title>thdocs’s theme CSS is independent; @apiref/shell is a visual reference &#8212; thdocs 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
-    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=db70e5da" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=bcd208e0" />
     <script src="../_static/documentation_options.js?v=01f34227"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -52,7 +52,7 @@
 </nav>
 <main class="prose">
 <section id="thdocs-s-theme-css-is-independent-apiref-shell-is-a-visual-reference">
-<h1>thdocs’s theme CSS is independent; &#64;apiref/shell is a visual reference<a class="headerlink" href="#thdocs-s-theme-css-is-independent-apiref-shell-is-a-visual-reference" title="Link to this heading">¶</a></h1>
+<span id="thdocss-theme-css-is-independent-apirefshell-is-a-visual-reference"></span><h1>thdocs’s theme CSS is independent; &#64;apiref/shell is a visual reference<a class="headerlink" href="#thdocs-s-theme-css-is-independent-apiref-shell-is-a-visual-reference" title="Link to this heading">¶</a></h1>
 <p><strong>Context.</strong> The thdocs site must share a design language with the author’s other property, <code class="docutils literal notranslate"><span class="pre">dtinth/apiref</span></code>, whose <code class="docutils literal notranslate"><span class="pre">&#64;apiref/shell</span></code> package owns the design tokens, prose treatments, and chrome styling. shell ships a compiled Tailwind v4 stylesheet plus four Lit web components (<code class="docutils literal notranslate"><span class="pre">&lt;ar-shell&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;ar-header&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;ar-nav&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;ar-outline&gt;</span></code>) consumed by apiref via CDN.</p>
 <p><strong>Decision.</strong> thdocs does not consume shell as a runtime dependency. shell is treated as a <em>visual reference</em>: tokens, prose treatments, and CSS idioms are copied into thdocs and adapted to fit Sphinx’s HTML output shape. thdocs’s theme has its own class names, its own Jinja templates, and its own compiled <code class="docutils literal notranslate"><span class="pre">thdocs.css</span></code> (Tailwind v4 + <code class="docutils literal notranslate"><span class="pre">&#64;tailwindcss/typography</span></code>, compiled at theme-author time and shipped inside the Python wheel). End users do not need a Node toolchain.</p>
 <p><strong>Why.</strong> apiref’s HTML is shaped by Lit components; Sphinx’s HTML is shaped by Jinja templates and the toctree model. Adopting shell’s classes wholesale would mean either reshaping Sphinx’s output (fighting Sphinx) or shipping classes that don’t match the markup. PDF output further rules out anything that requires Lit hydration. Independent CSS, with shell as inspiration, gives us alignment with both Sphinx and the LaTeX builder while preserving the visual family resemblance.</p>
@@ -136,7 +136,7 @@
     
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Thai Pangsakulyanont.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </div>
   </body>

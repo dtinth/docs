@@ -7,7 +7,7 @@
 
     <title>Contents sidebar uses Lit component with JSON tree data, not Sphinx’s native toctree markup &#8212; thdocs 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
-    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=db70e5da" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=bcd208e0" />
     <script src="../_static/documentation_options.js?v=01f34227"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -52,7 +52,7 @@
 </nav>
 <main class="prose">
 <section id="contents-sidebar-uses-lit-component-with-json-tree-data-not-sphinx-s-native-toctree-markup">
-<h1>Contents sidebar uses Lit component with JSON tree data, not Sphinx’s native toctree markup<a class="headerlink" href="#contents-sidebar-uses-lit-component-with-json-tree-data-not-sphinx-s-native-toctree-markup" title="Link to this heading">¶</a></h1>
+<span id="contents-sidebar-uses-lit-component-with-json-tree-data-not-sphinxs-native-toctree-markup"></span><h1>Contents sidebar uses Lit component with JSON tree data, not Sphinx’s native toctree markup<a class="headerlink" href="#contents-sidebar-uses-lit-component-with-json-tree-data-not-sphinx-s-native-toctree-markup" title="Link to this heading">¶</a></h1>
 <p><strong>Context.</strong> The Contents tab must render a full, interactive tree of all pages and sections (for CHM-style navigation) while keeping the initial HTML lean and avoiding duplication. Sphinx’s <code class="docutils literal notranslate"><span class="pre">{toctree}</span></code> directive generates the tree as part of the HTML sidebar — nested <code class="docutils literal notranslate"><span class="pre">&lt;ul&gt;/&lt;li&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">&lt;p</span> <span class="pre">class=&quot;caption&quot;&gt;</span></code> section headers interspersed. This creates two problems: (a) embedding the full tree in every page’s HTML bloats initial markup, especially in large docs with API references, and (b) the mixed HTML structure (captions as <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code> elements, pages as <code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code> elements) requires two code paths in JavaScript to handle uniformly.</p>
 <p><strong>Decision.</strong> The build process generates a separate <code class="docutils literal notranslate"><span class="pre">toctree.json</span></code> file (via a Sphinx extension) containing the full tree structure. The sidebar HTML is minimal — just the current-page nav context, like normal Sphinx docs. A Lit-based <code class="docutils literal notranslate"><span class="pre">&lt;tdhocs-tree&gt;</span></code> web component fetches <code class="docutils literal notranslate"><span class="pre">toctree.json</span></code> at runtime and renders the full interactive tree. Tree state (expanded/collapsed sections, scroll position, focused link) is persisted in <code class="docutils literal notranslate"><span class="pre">sessionStorage</span></code>.</p>
 <p><strong>Why.</strong> This approach decouples data (the tree) from markup (the sidebar HTML), giving us:</p>
@@ -144,7 +144,7 @@
     
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Thai Pangsakulyanont.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </div>
   </body>

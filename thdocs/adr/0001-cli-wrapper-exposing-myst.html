@@ -7,7 +7,7 @@
 
     <title>thdocs is a CLI wrapper that exposes MyST/Sphinx authoring directly &#8212; thdocs 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
-    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=db70e5da" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=bcd208e0" />
     <script src="../_static/documentation_options.js?v=01f34227"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -52,7 +52,7 @@
 </nav>
 <main class="prose">
 <section id="thdocs-is-a-cli-wrapper-that-exposes-myst-sphinx-authoring-directly">
-<h1>thdocs is a CLI wrapper that exposes MyST/Sphinx authoring directly<a class="headerlink" href="#thdocs-is-a-cli-wrapper-that-exposes-myst-sphinx-authoring-directly" title="Link to this heading">¶</a></h1>
+<span id="thdocs-is-a-cli-wrapper-that-exposes-mystsphinx-authoring-directly"></span><h1>thdocs is a CLI wrapper that exposes MyST/Sphinx authoring directly<a class="headerlink" href="#thdocs-is-a-cli-wrapper-that-exposes-myst-sphinx-authoring-directly" title="Link to this heading">¶</a></h1>
 <p><strong>Context.</strong> thdocs is a documentation generator the author wants to reuse across all their projects. The user-facing input is Markdown; PDF output and a custom theme are required.</p>
 <p><strong>Decision.</strong> thdocs is a thin CLI wrapper (<code class="docutils literal notranslate"><span class="pre">thdocs</span> <span class="pre">build|dev|init</span></code>) over Sphinx. Sphinx <em>configuration</em> (<code class="docutils literal notranslate"><span class="pre">conf.py</span></code>, extension wiring, theme paths, builder names) is hidden from users. Sphinx <em>content authoring</em> — MyST directives, notably <code class="docutils literal notranslate"><span class="pre">{toctree}</span></code>, plus <code class="docutils literal notranslate"><span class="pre">{index}</span></code>, <code class="docutils literal notranslate"><span class="pre">{glossary}</span></code>, <code class="docutils literal notranslate"><span class="pre">{seealso}</span></code>, <code class="docutils literal notranslate"><span class="pre">{ref}</span></code>, <code class="docutils literal notranslate"><span class="pre">{doc}</span></code> — is part of the user-facing contract. Authors write Markdown and use these directives directly.</p>
 <p><strong>Why.</strong> Sphinx is stable and mature; abstracting over its authoring directives would be premature complexity for no benefit. The custom theme is the part still in flux, which is what justifies a wrapper at all. Principle: hide config plumbing, embrace authoring vocabulary.</p>
@@ -135,7 +135,7 @@
     
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026, Thai Pangsakulyanont.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </div>
   </body>
