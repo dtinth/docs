@@ -7,7 +7,7 @@
 
     <title>Full Example &#8212; grist-kit 0.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3e69a11e" />
-    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=db70e5da" />
+    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=bcd208e0" />
     <script src="_static/documentation_options.js?v=938c9ccc"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -65,7 +65,7 @@ pnpm<span class="w"> </span>add<span class="w"> </span>-D<span class="w"> </span
 </div>
 <p>Create <code class="docutils literal notranslate"><span class="pre">tsconfig.json</span></code>:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;extends&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;@tsconfig/node24/tsconfig.json&quot;</span>
+<span class="w">  </span><span class="nt">"extends"</span><span class="p">:</span><span class="w"> </span><span class="s2">"@tsconfig/node24/tsconfig.json"</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -82,12 +82,12 @@ pnpm<span class="w"> </span>add<span class="w"> </span>-D<span class="w"> </span
 <section id="the-script">
 <h2>The script<a class="headerlink" href="#the-script" title="Link to this heading">¶</a></h2>
 <p>Create <code class="docutils literal notranslate"><span class="pre">refill.ts</span></code>:</p>
-<div class="highlight-ts notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">parseArgs</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:util&quot;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">gristDoc</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;grist-kit&quot;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">GristSchema</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./grist-schema.ts&quot;</span><span class="p">;</span>
+<div class="highlight-ts notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">parseArgs</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:util"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">gristDoc</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"grist-kit"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">GristSchema</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./grist-schema.ts"</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">values</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">parseArgs</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">&quot;dry-run&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;boolean&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">default</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"dry-run"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"boolean"</span><span class="p">,</span><span class="w"> </span><span class="nx">default</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
 <span class="p">});</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">doc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">gristDoc</span><span class="o">&lt;</span><span class="nx">GristSchema</span><span class="o">&gt;</span><span class="p">({</span>
@@ -95,8 +95,8 @@ pnpm<span class="w"> </span>add<span class="w"> </span>-D<span class="w"> </span
 <span class="w">  </span><span class="nx">apiKey</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.GRIST_API_KEY</span><span class="p">,</span>
 <span class="p">});</span>
 
-<span class="kd">const</span><span class="w"> </span><span class="nx">needsRefill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">doc</span><span class="p">.</span><span class="nx">table</span><span class="p">(</span><span class="s2">&quot;All_Products&quot;</span><span class="p">).</span><span class="nx">list</span><span class="p">({</span>
-<span class="w">  </span><span class="nx">filter</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Stock_Alert</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Low Stock&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;OUT OF STOCK&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">needsRefill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">doc</span><span class="p">.</span><span class="nx">table</span><span class="p">(</span><span class="s2">"All_Products"</span><span class="p">).</span><span class="nx">list</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">filter</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Stock_Alert</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Low Stock"</span><span class="p">,</span><span class="w"> </span><span class="s2">"OUT OF STOCK"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
 <span class="p">});</span>
 
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">needsRefill</span><span class="p">.</span><span class="nx">length</span><span class="si">}</span><span class="sb"> products need a refill:\n`</span><span class="p">);</span>
@@ -104,16 +104,16 @@ pnpm<span class="w"> </span>add<span class="w"> </span>-D<span class="w"> </span
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="sb">`  [</span><span class="si">${</span><span class="nx">p</span><span class="p">.</span><span class="nx">Stock_Alert</span><span class="si">}</span><span class="sb">] </span><span class="si">${</span><span class="nx">p</span><span class="p">.</span><span class="nx">SKU</span><span class="si">}</span><span class="sb"> — </span><span class="si">${</span><span class="nx">p</span><span class="p">.</span><span class="nx">Product</span><span class="si">}</span><span class="sb"> (in stock: </span><span class="si">${</span><span class="nx">p</span><span class="p">.</span><span class="nx">In_Stock</span><span class="si">}</span><span class="sb">)`</span><span class="p">);</span>
 <span class="p">}</span>
 
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">needsRefill</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">values</span><span class="p">[</span><span class="s2">&quot;dry-run&quot;</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">values</span><span class="p">[</span><span class="s2">&quot;dry-run&quot;</span><span class="p">])</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;\n(dry run — no order created)&quot;</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">needsRefill</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">values</span><span class="p">[</span><span class="s2">"dry-run"</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">values</span><span class="p">[</span><span class="s2">"dry-run"</span><span class="p">])</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"\n(dry run — no order created)"</span><span class="p">);</span>
 <span class="w">  </span><span class="nx">process</span><span class="p">.</span><span class="nx">exit</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">orderId</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">doc</span>
-<span class="w">  </span><span class="p">.</span><span class="nx">table</span><span class="p">(</span><span class="s2">&quot;Incoming_Orders&quot;</span><span class="p">)</span>
-<span class="w">  </span><span class="p">.</span><span class="nx">insert</span><span class="p">([{</span><span class="w"> </span><span class="nx">Order_Date</span><span class="o">:</span><span class="w"> </span><span class="kt">Math.floor</span><span class="p">(</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000</span><span class="p">),</span><span class="w"> </span><span class="nx">Status</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Order Placed&quot;</span><span class="w"> </span><span class="p">}]);</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">table</span><span class="p">(</span><span class="s2">"Incoming_Orders"</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">insert</span><span class="p">([{</span><span class="w"> </span><span class="nx">Order_Date</span><span class="o">:</span><span class="w"> </span><span class="kt">Math.floor</span><span class="p">(</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000</span><span class="p">),</span><span class="w"> </span><span class="nx">Status</span><span class="o">:</span><span class="w"> </span><span class="s2">"Order Placed"</span><span class="w"> </span><span class="p">}]);</span>
 
-<span class="k">await</span><span class="w"> </span><span class="nx">doc</span><span class="p">.</span><span class="nx">table</span><span class="p">(</span><span class="s2">&quot;Incoming_Order_Line_Items&quot;</span><span class="p">).</span><span class="nx">insert</span><span class="p">(</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">doc</span><span class="p">.</span><span class="nx">table</span><span class="p">(</span><span class="s2">"Incoming_Order_Line_Items"</span><span class="p">).</span><span class="nx">insert</span><span class="p">(</span>
 <span class="w">  </span><span class="nx">needsRefill</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">p</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
 <span class="w">    </span><span class="nx">Order_Number</span><span class="o">:</span><span class="w"> </span><span class="kt">orderId</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">SKU</span><span class="o">:</span><span class="w"> </span><span class="kt">p.id</span><span class="p">,</span>
@@ -225,7 +225,7 @@ pnpm<span class="w"> </span>add<span class="w"> </span>-D<span class="w"> </span
     
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </div>
   </body>

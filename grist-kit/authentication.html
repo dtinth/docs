@@ -7,7 +7,7 @@
 
     <title>Authentication &#8212; grist-kit 0.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3e69a11e" />
-    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=db70e5da" />
+    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=bcd208e0" />
     <script src="_static/documentation_options.js?v=938c9ccc"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -56,7 +56,7 @@
 <p>grist-kit supports two ways to authenticate against a Grist document: an API key, or a Grist access token. They differ in lifetime, scope, and how they are sent on the wire. Pick the one that matches your use case.</p>
 <section id="api-key">
 <h2>API key<a class="headerlink" href="#api-key" title="Link to this heading">¶</a></h2>
-<div class="highlight-ts notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">gristDoc</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;grist-kit&quot;</span><span class="p">;</span>
+<div class="highlight-ts notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">gristDoc</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"grist-kit"</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">doc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">gristDoc</span><span class="p">({</span>
 <span class="w">  </span><span class="nx">baseDocUrl</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.GRIST_DOC_URL</span><span class="o">!</span><span class="p">,</span>
@@ -68,7 +68,7 @@
 </section>
 <section id="access-token">
 <h2>Access token<a class="headerlink" href="#access-token" title="Link to this heading">¶</a></h2>
-<div class="highlight-ts notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">gristDoc</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;grist-kit&quot;</span><span class="p">;</span>
+<div class="highlight-ts notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">gristDoc</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"grist-kit"</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">doc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">gristDoc</span><span class="p">({</span>
 <span class="w">  </span><span class="nx">baseDocUrl</span><span class="o">:</span><span class="w"> </span><span class="kt">tokenInfo.baseUrl</span><span class="p">,</span>
@@ -179,7 +179,7 @@
     
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </div>
   </body>

@@ -7,7 +7,7 @@
 
     <title>Running SQL Queries &#8212; grist-kit 0.2.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3e69a11e" />
-    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=db70e5da" />
+    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=bcd208e0" />
     <script src="_static/documentation_options.js?v=938c9ccc"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -54,7 +54,7 @@
 <section id="running-sql-queries">
 <h1>Running SQL Queries<a class="headerlink" href="#running-sql-queries" title="Link to this heading">¶</a></h1>
 <p>The <code class="docutils literal notranslate"><span class="pre">sql</span></code> command runs a read-only SQL query against the document and prints the results.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grist-kit<span class="w"> </span>sql<span class="w"> </span><span class="s2">&quot;&lt;query&gt;&quot;</span><span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grist-kit<span class="w"> </span>sql<span class="w"> </span><span class="s2">"&lt;query&gt;"</span><span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
 </pre></div>
 </div>
 <p>Options:</p>
@@ -62,7 +62,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">--format</span> <span class="pre">&lt;json|csv&gt;</span></code> — output format. Defaults to <code class="docutils literal notranslate"><span class="pre">json</span></code>.</p></li>
 </ul>
 <p>Example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grist-kit<span class="w"> </span>sql<span class="w"> </span><span class="s2">&quot;SELECT SKU, In_Stock FROM All_Products ORDER BY In_Stock LIMIT 3&quot;</span><span class="w"> </span>--format<span class="w"> </span>csv
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grist-kit<span class="w"> </span>sql<span class="w"> </span><span class="s2">"SELECT SKU, In_Stock FROM All_Products ORDER BY In_Stock LIMIT 3"</span><span class="w"> </span>--format<span class="w"> </span>csv
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SKU</span><span class="p">,</span><span class="n">In_Stock</span>
@@ -146,7 +146,7 @@
     
     <div class="footer" role="contentinfo">
     &#169; Copyright 2026.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
     </div>
   </div>
   </body>
