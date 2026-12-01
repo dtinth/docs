@@ -24,10 +24,6 @@
   <script src="_static/toctree.js"></script>
   <script src="_static/searchtools.js"></script>
   <script src="_static/language_data.js"></script>
-  <meta name="docs-review:page" content="configuration">
-  <meta name="docs-review:context" content="prod">
-  <meta name="docs-review:commit" content="19934152c9fd5af71a83019ab44d898c92fa3ca2">
-  <script async src="https://dtinth.github.io/docs-review/review.js" data-project="thdocs" data-api="https://docs-review.dt.in.th" data-color-scheme="dark"></script>
   </head><body>
 <header class="thdocs-header">
   <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
@@ -91,9 +87,15 @@
 <li><p><strong>Auto-detect</strong> — if <code class="docutils literal notranslate"><span class="pre">version</span></code> is omitted and <code class="docutils literal notranslate"><span class="pre">package.json</span></code> exists in the project root, the <code class="docutils literal notranslate"><span class="pre">&quot;version&quot;</span></code> field is read automatically.</p></li>
 </ol>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">[review].project</span></code></dt><dd><p id="index-4">Turns on <a class="reference external" href="https://github.com/dtinth/docs-review">docs-review</a>: a <strong>💬 Review</strong> button on every page that lets signed-in reviewers highlight text and leave comments or suggested edits. The value is the project id in docs-review’s Grist document, where the comments are stored.</p>
-<p>Optional. Without a <code class="docutils literal notranslate"><span class="pre">[review]</span></code> table, no review script is added.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">[review].project</span></code></dt><dd><p id="index-4"><a class="reference external" href="https://github.com/dtinth/docs-review">docs-review</a> adds a <strong>💬 Review</strong> button to every page that lets signed-in reviewers highlight text and leave comments or suggested edits. This is the project id in docs-review’s Grist document, where the comments are stored.</p>
+<p>Optional. Defaults to the GitHub repository, as <code class="docutils literal notranslate"><span class="pre">owner/repo</span></code>, so every project built on GitHub Actions gets the button on its pull request previews without any configuration. The project still needs a row in docs-review’s Projects table before anyone can sign in.</p>
 <p>Each page gets a <code class="docutils literal notranslate"><span class="pre">docs-review:page</span></code> id (its document name, such as <code class="docutils literal notranslate"><span class="pre">guide/setup</span></code>), so comments follow a page between production and PR previews. Builds on GitHub Actions also record where they came from: <code class="docutils literal notranslate"><span class="pre">pr-&lt;number&gt;</span></code> and the PR’s head commit for pull requests, <code class="docutils literal notranslate"><span class="pre">prod</span></code> and the pushed commit otherwise. The PDF never includes the widget.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[review].enabled</span></code></dt><dd><p>Set to <code class="docutils literal notranslate"><span class="pre">false</span></code> to leave the review widget out entirely.</p>
+<p>Optional. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[review].previews_only</span></code></dt><dd><p>Whether the widget appears only on pull request previews (builds on GitHub Actions for a pull request), so the published site has no <strong>💬 Review</strong> button.</p>
+<p>Optional. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>. Set it to <code class="docutils literal notranslate"><span class="pre">false</span></code> to add the widget to every build, including the published site.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">[review].api</span></code>, <code class="docutils literal notranslate"><span class="pre">[review].script</span></code></dt><dd><p>The docs-review API server and the URL of <code class="docutils literal notranslate"><span class="pre">review.js</span></code>.</p>
 <p>Optional. Default to <code class="docutils literal notranslate"><span class="pre">https://docs-review.dt.in.th</span></code> and <code class="docutils literal notranslate"><span class="pre">https://dtinth.github.io/docs-review/review.js</span></code>.</p>

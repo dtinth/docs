@@ -54,11 +54,21 @@ version = "1.0.0"
 :   ```{index} review (config); docs-review
     ```
 
-    Turns on [docs-review](https://github.com/dtinth/docs-review): a **💬 Review** button on every page that lets signed-in reviewers highlight text and leave comments or suggested edits. The value is the project id in docs-review's Grist document, where the comments are stored.
+    [docs-review](https://github.com/dtinth/docs-review) adds a **💬 Review** button to every page that lets signed-in reviewers highlight text and leave comments or suggested edits. This is the project id in docs-review's Grist document, where the comments are stored.
 
-    Optional. Without a `[review]` table, no review script is added.
+    Optional. Defaults to the GitHub repository, as `owner/repo`, so every project built on GitHub Actions gets the button on its pull request previews without any configuration. The project still needs a row in docs-review's Projects table before anyone can sign in.
 
     Each page gets a `docs-review:page` id (its document name, such as `guide/setup`), so comments follow a page between production and PR previews. Builds on GitHub Actions also record where they came from: `pr-<number>` and the PR's head commit for pull requests, `prod` and the pushed commit otherwise. The PDF never includes the widget.
+
+`[review].enabled`
+:   Set to `false` to leave the review widget out entirely.
+
+    Optional. Defaults to `true`.
+
+`[review].previews_only`
+:   Whether the widget appears only on pull request previews (builds on GitHub Actions for a pull request), so the published site has no **💬 Review** button.
+
+    Optional. Defaults to `true`. Set it to `false` to add the widget to every build, including the published site.
 
 `[review].api`, `[review].script`
 :   The docs-review API server and the URL of `review.js`.
