@@ -50,6 +50,21 @@ version = "1.0.0"
        ```
     3. **Auto-detect** — if `version` is omitted and `package.json` exists in the project root, the `"version"` field is read automatically.
 
+`[review].project`
+:   ```{index} review (config); docs-review
+    ```
+
+    Turns on [docs-review](https://github.com/dtinth/docs-review): a **💬 Review** button on every page that lets signed-in reviewers highlight text and leave comments or suggested edits. The value is the project id in docs-review's Grist document, where the comments are stored.
+
+    Optional. Without a `[review]` table, no review script is added.
+
+    Each page gets a `docs-review:page` id (its document name, such as `guide/setup`), so comments follow a page between production and PR previews. Builds on GitHub Actions also record where they came from: `pr-<number>` and the PR's head commit for pull requests, `prod` and the pushed commit otherwise. The PDF never includes the widget.
+
+`[review].api`, `[review].script`
+:   The docs-review API server and the URL of `review.js`.
+
+    Optional. Default to `https://docs-review.dt.in.th` and `https://dtinth.github.io/docs-review/review.js`.
+
 ## Example
 
 ```toml
@@ -57,6 +72,9 @@ version = "1.0.0"
 title = "Widget SDK"
 author = "Acme Corp"
 version = "2.5.0"
+
+[review]
+project = "widget-sdk"
 ```
 
 ## How It Works
