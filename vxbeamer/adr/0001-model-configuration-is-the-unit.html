@@ -7,7 +7,7 @@
 
     <title>A model configuration, not a provider, is the unit of selection &#8212; vxbeamer 0.0.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
-    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=bcd208e0" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
     <script src="../_static/documentation_options.js?v=7026087e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -67,7 +67,7 @@
 <section id="consequences">
 <h2>Consequences<a class="headerlink" href="#consequences" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>The list of configurations is a catalogue in <code class="docutils literal notranslate"><span class="pre">packages/vxasr/src/builtin.ts</span></code>; a new vendor or model is a new entry, and <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/asr/configurations</span></code> lets a client discover the set instead of hardcoding it (see <a class="reference internal" href="../asr-configurations.html"><span class="doc">Model configurations</span></a>).</p></li>
+<li><p>The list of configurations is a catalogue in <code class="docutils literal notranslate"><span class="pre">packages/vxasr/src/builtin.ts</span></code>; a new vendor or model is a new entry, and <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/asr/configurations</span></code> lets a client discover the set instead of hardcoding it (see <a class="reference internal" href="../models/configurations.html"><span class="doc">Model configurations</span></a>).</p></li>
 <li><p>Ids contain <code class="docutils literal notranslate"><span class="pre">+</span></code> (and sometimes <code class="docutils literal notranslate"><span class="pre">/</span></code>), so clients must URL-encode them.</p></li>
 <li><p>A configuration is selectable once the environment carries every credential it needs, so the set a deployment offers follows from its keys.</p></li>
 <li><p>Models that already produce well-formatted output are declared raw only, since a second pass costs a vote slot and a call for nothing.</p></li>
@@ -107,25 +107,25 @@
   <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
     <thdocs-tree id="toctree-root">
       
-      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../authentication.html">Authentication</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Speech recognition</span></p>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../asr-configurations.html">Model configurations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../vxasr.html">vxasr</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../asr-vendor-notes.html">ASR model observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Apps</span></p>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../apps/backend.html">Backend</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../apps/website.html">Website</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../apps/desktop.html">vxbeamer Desktop</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../apps/watch.html">vxbeamer transmitter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../protocol/index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
 <ul class="current">

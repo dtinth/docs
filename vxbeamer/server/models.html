@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Choosing models &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Configuration" href="configuration.html" />
+    <link rel="prev" title="Sign-in and pairing" href="sign-in.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li><a href="index.html">Running a server</a></li>
+    <li aria-current="page">Choosing models</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="choosing-models">
+<h1>Choosing models<a class="headerlink" href="#choosing-models" title="Link to this heading">¶</a></h1>
+<p>A server transcribes with <strong>model configurations</strong>. Each one is:</p>
+<ul class="simple">
+<li><p>a vendor</p></li>
+<li><p>a model</p></li>
+<li><p>any post-processing done on its output</p></li>
+</ul>
+<p>The <a class="reference internal" href="../models/configurations.html"><span class="doc">catalogue</span></a> lists every configuration. It says what credentials each one needs, and how they compare.</p>
+<p>Two settings decide which ones a server uses.</p>
+<section id="the-default">
+<h2>The default<a class="headerlink" href="#the-default" title="Link to this heading">¶</a></h2>
+<p>Recordings use the default configuration, unless the client asks for another one. You can set it outright with <code class="docutils literal notranslate"><span class="pre">ASR_CONFIGURATION</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ASR_CONFIGURATION</span><span class="o">=</span><span class="n">qwen</span><span class="o">-</span><span class="n">omni</span><span class="o">/</span><span class="n">qwen3</span><span class="mf">.5</span><span class="o">-</span><span class="n">omni</span><span class="o">-</span><span class="n">flash</span><span class="o">-</span><span class="n">realtime</span><span class="o">-</span><span class="mi">2026</span><span class="o">-</span><span class="mi">03</span><span class="o">-</span><span class="mi">15</span>
+</pre></div>
+</div>
+<p>Without it, the default comes from the older <code class="docutils literal notranslate"><span class="pre">ASR_PROVIDER</span></code> and <code class="docutils literal notranslate"><span class="pre">ASR_MODEL</span></code> variables:</p>
+<ul class="simple">
+<li><p>The provider is <code class="docutils literal notranslate"><span class="pre">ASR_PROVIDER</span></code>, or <code class="docutils literal notranslate"><span class="pre">qwen</span></code> when that’s unset.</p></li>
+<li><p>The model is the one <code class="docutils literal notranslate"><span class="pre">ASR_MODEL</span></code> names. If it’s unset, it’s the provider’s own default model.</p></li>
+<li><p>Is <code class="docutils literal notranslate"><span class="pre">GROQ_API_KEY</span></code> set, and does that model have a <code class="docutils literal notranslate"><span class="pre">+groq</span></code> configuration? Then the default is the <code class="docutils literal notranslate"><span class="pre">+groq</span></code> one.</p></li>
+</ul>
+<p>The server refuses to start if <code class="docutils literal notranslate"><span class="pre">ASR_CONFIGURATION</span></code>, <code class="docutils literal notranslate"><span class="pre">ASR_PROVIDER</span></code> or <code class="docutils literal notranslate"><span class="pre">ASR_MODEL</span></code> names something it doesn’t know. That way, a typo can’t quietly pick the wrong model.</p>
+</section>
+<section id="what-clients-may-select">
+<h2>What clients may select<a class="headerlink" href="#what-clients-may-select" title="Link to this heading">¶</a></h2>
+<p>Clients can ask for any configuration the server serves. That’s how the web app compares models side by side.</p>
+<ul class="simple">
+<li><p>By default, a server serves every configuration it has credentials for, plus the default.</p></li>
+<li><p>To serve only some, set <code class="docutils literal notranslate"><span class="pre">ASR_CONFIGURATIONS</span></code> to a comma-separated list:</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ASR_CONFIGURATIONS</span><span class="o">=</span><span class="n">qwen</span><span class="o">-</span><span class="n">omni</span><span class="o">/</span><span class="n">qwen3</span><span class="mf">.5</span><span class="o">-</span><span class="n">omni</span><span class="o">-</span><span class="n">flash</span><span class="o">-</span><span class="n">realtime</span><span class="o">-</span><span class="mi">2026</span><span class="o">-</span><span class="mi">03</span><span class="o">-</span><span class="mi">15</span><span class="p">,</span><span class="n">xai</span><span class="o">/</span><span class="n">grok</span><span class="o">-</span><span class="n">voice</span><span class="o">-</span><span class="n">transcribe</span><span class="o">-</span><span class="mf">2.0</span>
+</pre></div>
+</div>
+<p>The default is always served, whether it’s in the list or not.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mock/mock</span></code> needs no credentials. So without <code class="docutils literal notranslate"><span class="pre">ASR_CONFIGURATIONS</span></code>, it’s always selectable.</p>
+<ul class="simple">
+<li><p>It returns a fixed transcript.</p></li>
+<li><p>It costs nothing.</p></li>
+<li><p>That makes it handy for checking that a client works.</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../models/configurations.html"><span class="doc">Model configurations</span></a></p></li>
+<li><p><a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a></p></li>
+</ul>
+</div>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="sign-in.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Sign-in and pairing</div>
+  </a>
+  <a href="configuration.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Configuration</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Choosing models</a><ul>
+<li><a class="reference internal" href="#the-default">The default</a></li>
+<li><a class="reference internal" href="#what-clients-may-select">What clients may select</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../protocol/index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Getting a session &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Recording socket" href="recording.html" />
+    <link rel="prev" title="Building a client" href="index.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li><a href="index.html">Building a client</a></li>
+    <li aria-current="page">Getting a session</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="getting-a-session">
+<h1>Getting a session<a class="headerlink" href="#getting-a-session" title="Link to this heading">¶</a></h1>
+<p>Every endpoint needs an <span class="target" id="index-0"></span>access token, except these:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/healthz</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/auth/*</span></code></p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">/pair</span></code> page</p></li>
+</ul>
+<p>A client can get a token in one of three ways. They all lead to the same kind of token. It’s scoped to one <a class="reference internal" href="index.html"><span class="doc">subject</span></a>.</p>
+<section id="pairing">
+<h2>Pairing<a class="headerlink" href="#pairing" title="Link to this heading">¶</a></h2>
+<p>This is how an interactive client signs in. The client never talks to the identity provider. Instead:</p>
+<ol class="arabic simple">
+<li><p>A person signs in on the server’s <code class="docutils literal notranslate"><span class="pre">/pair</span></code> page.</p></li>
+<li><p>The page shows a <span class="target" id="index-1"></span>pairing link.</p></li>
+<li><p>The person gives the link to the client.</p></li>
+</ol>
+<p>The link looks like this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//&lt;</span><span class="n">server</span><span class="o">&gt;/</span><span class="n">pair</span><span class="c1">#&lt;code&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The link’s origin is the server’s address.</p>
+<ul>
+<li><p>So the client learns where to connect from the link itself.</p></li>
+<li><p>It needs no other configuration.</p></li>
+</ul>
+</li>
+<li><p>The code is 12 characters of Crockford base32.</p>
+<ul>
+<li><p>That’s <code class="docutils literal notranslate"><span class="pre">0</span></code>–<code class="docutils literal notranslate"><span class="pre">9</span></code> and <code class="docutils literal notranslate"><span class="pre">A</span></code>–<code class="docutils literal notranslate"><span class="pre">Z</span></code>, without <code class="docutils literal notranslate"><span class="pre">I</span></code>, <code class="docutils literal notranslate"><span class="pre">L</span></code>, <code class="docutils literal notranslate"><span class="pre">O</span></code> and <code class="docutils literal notranslate"><span class="pre">U</span></code>.</p></li>
+<li><p>Accept it in any case, and with spaces or dashes in it.</p></li>
+</ul>
+</li>
+<li><p>A code is valid for two minutes, and works once.</p></li>
+</ul>
+<p>Some safety rules for the client:</p>
+<ul class="simple">
+<li><p>Only accept <code class="docutils literal notranslate"><span class="pre">https:</span></code> links, or <code class="docutils literal notranslate"><span class="pre">http:</span></code> to <code class="docutils literal notranslate"><span class="pre">localhost</span></code>.</p></li>
+<li><p>Before redeeming, show the person the server’s address and ask them to confirm.</p>
+<ul>
+<li><p>From then on, their recordings go to that server.</p></li>
+</ul>
+</li>
+</ul>
+<p>Redeem the code:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">POST</span> <span class="o">/</span><span class="n">auth</span><span class="o">/</span><span class="n">pair</span>
+<span class="p">{</span> <span class="s2">"code"</span><span class="p">:</span> <span class="s2">"7K3M9QX2BC4D"</span> <span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"token_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bearer"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"access_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"refresh_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"expires_in"</span><span class="p">:</span><span class="w"> </span><span class="mi">900</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It can also answer:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">401</span></code> for a code that’s wrong, expired or already used.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">429</span></code> after too many attempts.</p>
+<ul>
+<li><p>The limit is 10 a minute from one address, and 120 a minute overall.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="refreshing">
+<h2>Refreshing<a class="headerlink" href="#refreshing" title="Link to this heading">¶</a></h2>
+<p>An access token lasts 15 minutes. (<code class="docutils literal notranslate"><span class="pre">expires_in</span></code> is in seconds.) Before it runs out, trade the refresh token for a new pair:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">POST</span> <span class="o">/</span><span class="n">auth</span><span class="o">/</span><span class="n">refresh</span>
+<span class="p">{</span> <span class="s2">"refresh_token"</span><span class="p">:</span> <span class="s2">"…"</span> <span class="p">}</span>
+</pre></div>
+</div>
+<p>The answer has the same shape as the pairing one.</p>
+<ul class="simple">
+<li><p>A refresh token lasts three days from when it was issued.</p></li>
+<li><p>Each refresh issues a new one.</p>
+<ul>
+<li><p>So a client that’s used at least every three days stays signed in.</p></li>
+</ul>
+</li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">401</span></code> means the refresh token is no longer valid. The client has to be paired again.</p></li>
+</ul>
+</section>
+<section id="api-keys">
+<h2>API keys<a class="headerlink" href="#api-keys" title="Link to this heading">¶</a></h2>
+<p>A script with an <a class="reference internal" href="../server/sign-in.html"><span class="doc">API key</span></a> exchanges it for an access token:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">POST</span> <span class="o">/</span><span class="n">auth</span><span class="o">/</span><span class="n">token</span>
+<span class="p">{</span> <span class="s2">"api_key"</span><span class="p">:</span> <span class="s2">"…"</span> <span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">"token_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bearer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"access_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"expires_in"</span><span class="p">:</span><span class="w"> </span><span class="mi">900</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>There’s no refresh token. When the access token runs out, exchange the key again.</p></li>
+<li><p>An unknown key gets a <code class="docutils literal notranslate"><span class="pre">401</span></code>.</p></li>
+</ul>
+</section>
+<section id="oidc-id-tokens">
+<h2>OIDC ID tokens<a class="headerlink" href="#oidc-id-tokens" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/auth/session</span></code> with <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;id_token&quot;:</span> <span class="pre">&quot;…&quot;</span> <span class="pre">}</span></code> exchanges an ID token for a session.</p>
+<ul class="simple">
+<li><p>The ID token comes from the server’s identity provider.</p></li>
+<li><p>The answer has the same shape as pairing.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">/pair</span></code> page uses it after its own sign-in.</p></li>
+</ul>
+<p>A client could use it too, if it ran an OIDC sign-in itself. But pairing exists so that no client has to.</p>
+</section>
+<section id="using-the-token">
+<h2>Using the token<a class="headerlink" href="#using-the-token" title="Link to this heading">¶</a></h2>
+<p>Send the access token with every request. You can send it as a header:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Authorization</span><span class="p">:</span> <span class="n">Bearer</span> <span class="o">&lt;</span><span class="n">access_token</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Or as a query parameter:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>?access_token=&lt;access_token&gt;
+</pre></div>
+</div>
+<p>Browsers can’t set headers on <code class="docutils literal notranslate"><span class="pre">EventSource</span></code> or <code class="docutils literal notranslate"><span class="pre">WebSocket</span></code>. So the web app uses the query parameter for <code class="docutils literal notranslate"><span class="pre">/sse</span></code>, <code class="docutils literal notranslate"><span class="pre">/ws</span></code> and <code class="docutils literal notranslate"><span class="pre">/asr/eval</span></code>.</p>
+<p>A missing, expired or invalid token gets a <code class="docutils literal notranslate"><span class="pre">401</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../server/sign-in.html"><span class="doc">Sign-in and pairing</span></a>, for setting up sign-in on a server</p></li>
+<li><p><a class="reference internal" href="recording.html"><span class="doc">Recording socket</span></a></p></li>
+<li><p><a class="reference internal" href="events.html"><span class="doc">Event stream</span></a></p></li>
+</ul>
+</div>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="index.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Building a client</div>
+  </a>
+  <a href="recording.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Recording socket</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Getting a session</a><ul>
+<li><a class="reference internal" href="#pairing">Pairing</a></li>
+<li><a class="reference internal" href="#refreshing">Refreshing</a></li>
+<li><a class="reference internal" href="#api-keys">API keys</a></li>
+<li><a class="reference internal" href="#oidc-id-tokens">OIDC ID tokens</a></li>
+<li><a class="reference internal" href="#using-the-token">Using the token</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Eval socket &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Webhook" href="webhook.html" />
+    <link rel="prev" title="Messages" href="messages.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li><a href="index.html">Building a client</a></li>
+    <li aria-current="page">Eval socket</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="eval-socket">
+<h1>Eval socket<a class="headerlink" href="#eval-socket" title="Link to this heading">¶</a></h1>
+<p>The <span class="target" id="index-0"></span>eval socket lives at <code class="docutils literal notranslate"><span class="pre">/asr/eval</span></code>. It transcribes audio <strong>without creating a message</strong>.</p>
+<p>The web app uses it to replay a saved recording through several model configurations, side by side. Then the user can compare them and pick a winner.</p>
+<p>It takes the same audio as the <a class="reference internal" href="recording.html"><span class="doc">recording socket</span></a>. It differs in two ways:</p>
+<ul class="simple">
+<li><p>Nothing is stored.</p></li>
+<li><p>The results come back on the same socket. That’s because they have nowhere else to go.</p></li>
+</ul>
+<section id="opening-the-socket">
+<h2>Opening the socket<a class="headerlink" href="#opening-the-socket" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>wss://&lt;server&gt;/asr/eval?access_token=&lt;token&gt;&amp;configuration=&lt;id&gt;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">access_token</span></code> and <code class="docutils literal notranslate"><span class="pre">configuration</span></code> work as they do on <code class="docutils literal notranslate"><span class="pre">/ws</span></code>.</p></li>
+<li><p>There’s no <code class="docutils literal notranslate"><span class="pre">reference_id</span></code> or <code class="docutils literal notranslate"><span class="pre">client_id</span></code>.</p></li>
+<li><p>To compare several configurations, open one socket for each.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/asr/configurations</span></code> lists what a client can choose from:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"primaryConfigurationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qwen/qwen3-asr-flash-realtime-2026-02-10"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"configurations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qwen/qwen3-asr-flash-realtime-2026-02-10"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"providerId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qwen"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qwen3-asr-flash-realtime-2026-02-10"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"postProcessing"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">      </span><span class="nt">"supportsFastDump"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"configured"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">primaryConfigurationId</span></code> is the one recordings use by default.</p>
+<ul>
+<li><p>So it’s also the one a winner would replace.</p></li>
+</ul>
+</li>
+<li><p>An entry with <code class="docutils literal notranslate"><span class="pre">configured:</span> <span class="pre">false</span></code> is missing a credential on the server.</p>
+<ul>
+<li><p>Its socket would close straight away.</p></li>
+<li><p>So leave it out of a comparison.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="messages">
+<h2>Messages<a class="headerlink" href="#messages" title="Link to this heading">¶</a></h2>
+<p>The client sends exactly what it sends on <code class="docutils literal notranslate"><span class="pre">/ws</span></code>, paced the same way:</p>
+<ul class="simple">
+<li><p>PCM binary frames</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;stop&quot;</span> <span class="pre">}</span></code> text frame</p></li>
+</ul>
+<p>The server sends JSON text frames:</p>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;ready&quot;,</span> <span class="pre">&quot;configurationId&quot;:</span> <span class="pre">&quot;…&quot;</span> <span class="pre">}</span></code></dt><dd><p>The vendor session is open. Wait for this before you send audio.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;partial&quot;,</span> <span class="pre">&quot;text&quot;:</span> <span class="pre">&quot;…&quot;</span> <span class="pre">}</span></code></dt><dd><p>The transcript so far. Each one replaces the last.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;final&quot;,</span> <span class="pre">&quot;text&quot;:</span> <span class="pre">&quot;…&quot;</span> <span class="pre">}</span></code></dt><dd><p>Finished text.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;usage&quot;,</span> <span class="pre">&quot;records&quot;:</span> <span class="pre">[</span> <span class="pre">…</span> <span class="pre">]</span> <span class="pre">}</span></code></dt><dd><p>What the vendor billed for.
+It uses the same <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">sku,</span> <span class="pre">unitPrice,</span> <span class="pre">quantity</span> <span class="pre">}</span></code> shape as a message’s <code class="docutils literal notranslate"><span class="pre">usage</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;end&quot;</span> <span class="pre">}</span></code></dt><dd><p>The transcript is complete. Then the socket closes with <code class="docutils literal notranslate"><span class="pre">1000</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;type&quot;:</span> <span class="pre">&quot;error&quot;,</span> <span class="pre">&quot;message&quot;:</span> <span class="pre">&quot;…&quot;</span> <span class="pre">}</span></code></dt><dd><p>The session failed. Then the socket closes with <code class="docutils literal notranslate"><span class="pre">1011</span></code>.
+After an idle timeout, it closes with <code class="docutils literal notranslate"><span class="pre">1008</span></code> instead.
+The full error is in this frame because a close reason is limited to 123 bytes.</p>
+</dd>
+</dl>
+<p>Some things work just like on <code class="docutils literal notranslate"><span class="pre">/ws</span></code>:</p>
+<ul class="simple">
+<li><p>If the server won’t serve a configuration, the socket closes before <code class="docutils literal notranslate"><span class="pre">ready</span></code>.</p>
+<ul>
+<li><p>It closes with <code class="docutils literal notranslate"><span class="pre">1008</span></code>.</p></li>
+<li><p>For a missing credential, it closes with <code class="docutils literal notranslate"><span class="pre">1011</span></code>.</p></li>
+</ul>
+</li>
+<li><p>If a session gets no audio for <code class="docutils literal notranslate"><span class="pre">WS_IDLE_TIMEOUT_MS</span></code>, it’s closed.</p></li>
+</ul>
+</section>
+<section id="picking-a-winner">
+<h2>Picking a winner<a class="headerlink" href="#picking-a-winner" title="Link to this heading">¶</a></h2>
+<p>The server forgets an eval run as soon as its socket closes.</p>
+<p>To make one configuration’s transcript the message’s answer, the client sends it back with <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/messages/:id/winner</span></code>. See <a class="reference internal" href="messages.html"><span class="doc">Messages</span></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="recording.html"><span class="doc">Recording socket</span></a></p></li>
+<li><p><a class="reference internal" href="../models/configurations.html"><span class="doc">Model configurations</span></a></p></li>
+</ul>
+</div>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="messages.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Messages</div>
+  </a>
+  <a href="webhook.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Webhook</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Eval socket</a><ul>
+<li><a class="reference internal" href="#opening-the-socket">Opening the socket</a></li>
+<li><a class="reference internal" href="#messages">Messages</a></li>
+<li><a class="reference internal" href="#picking-a-winner">Picking a winner</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

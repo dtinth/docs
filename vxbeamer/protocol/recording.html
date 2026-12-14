@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Recording socket &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Event stream" href="events.html" />
+    <link rel="prev" title="Getting a session" href="session.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li><a href="index.html">Building a client</a></li>
+    <li aria-current="page">Recording socket</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="recording-socket">
+<h1>Recording socket<a class="headerlink" href="#recording-socket" title="Link to this heading">¶</a></h1>
+<p>The <span class="target" id="index-0"></span>recording socket is a WebSocket at <code class="docutils literal notranslate"><span class="pre">/ws</span></code>. Here’s how a client uses it:</p>
+<ul class="simple">
+<li><p>It opens one socket per recording.</p></li>
+<li><p>It streams PCM audio into it.</p></li>
+<li><p>It says when it’s done.</p></li>
+</ul>
+<p>Each socket produces exactly one message in the subject’s message log.</p>
+<p>The server sends nothing back on this socket, except the close frame. The transcript arrives on the <a class="reference internal" href="events.html"><span class="doc">event stream</span></a>, as it forms.</p>
+<section id="opening-the-socket">
+<h2>Opening the socket<a class="headerlink" href="#opening-the-socket" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>wss://&lt;server&gt;/ws?access_token=&lt;token&gt;&amp;reference_id=&lt;id&gt;
+</pre></div>
+</div>
+<p>Query parameters:</p>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">access_token</span></code> (required)</dt><dd><p>An access token. See <a class="reference internal" href="session.html"><span class="doc">Getting a session</span></a>.</p>
+</dd>
+</dl>
+<ul class="simple">
+<li><p>Browsers can’t set headers on a WebSocket, so the token goes in the query string.</p></li>
+<li><p>An <code class="docutils literal notranslate"><span class="pre">Authorization:</span> <span class="pre">Bearer</span></code> header also works, for clients that can send one.</p></li>
+<li><p>Without a valid token, the upgrade is refused with HTTP <code class="docutils literal notranslate"><span class="pre">401</span></code>.</p></li>
+</ul>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">reference_id</span></code> (recommended)</dt><dd><p>An id the client makes up for this recording.</p>
+</dd>
+</dl>
+<ul class="simple">
+<li><p>It’s stored on the message as <code class="docutils literal notranslate"><span class="pre">referenceId</span></code>.</p></li>
+<li><p>It’s how the client finds its own message on the event stream.</p></li>
+<li><p>The server doesn’t check that it’s unique.</p></li>
+<li><p>To send the same recording again, reuse the same id. For example, after a failed attempt. Then the new transcript can be matched to the client’s existing record.</p></li>
+</ul>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">configuration</span></code> (optional)</dt><dd><p>The <a class="reference internal" href="../models/configurations.html"><span class="doc">model configuration</span></a> to transcribe with.</p>
+</dd>
+</dl>
+<ul class="simple">
+<li><p>Omit it, or leave it empty, to use the server’s default.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/asr/configurations</span></code> lists the ones this server serves.</p></li>
+</ul>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">client_id</span></code> (optional)</dt><dd><p>An id the client makes up once per launch. It sends it with every recording.</p>
+</dd>
+</dl>
+<ul class="simple">
+<li><p>Some providers keep their vendor connection open between recordings from the same client. So the next recording starts faster.</p></li>
+<li><p>Right now, only <code class="docutils literal notranslate"><span class="pre">qwen-omni</span></code> does this.</p></li>
+<li><p>It’s scoped to the subject. Two accounts never share a connection.</p></li>
+</ul>
+</section>
+<section id="sending-audio">
+<h2>Sending audio<a class="headerlink" href="#sending-audio" title="Link to this heading">¶</a></h2>
+<p>Send audio as <strong>binary frames</strong> of raw PCM:</p>
+<ul class="simple">
+<li><p>16 kHz sample rate</p></li>
+<li><p>16-bit signed integers, little-endian</p></li>
+<li><p>mono</p></li>
+</ul>
+<p>Frames can be any size. The server passes them on as they come.</p>
+<p>Send them <strong>at the pace they’re recorded</strong>.</p>
+<ul class="simple">
+<li><p>Live capture does this naturally.</p></li>
+<li><p>A client replaying a saved recording should send about 100 ms of audio (3,200 bytes) every 100 ms.</p></li>
+<li><p>Why? Vendors expect a live-like send interval.</p>
+<ul>
+<li><p>Some misbehave or hang when fed faster than realtime.</p></li>
+<li><p>A configuration whose <code class="docutils literal notranslate"><span class="pre">supportsFastDump</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code> in <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/asr/configurations</span></code> is known to accept faster input.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="ending-the-recording">
+<h2>Ending the recording<a class="headerlink" href="#ending-the-recording" title="Link to this heading">¶</a></h2>
+<p>When the recording is over, send one <strong>text frame</strong>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stop"</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Then:</p>
+<ol class="arabic simple">
+<li><p>The server tells the vendor to finish.</p></li>
+<li><p>When the final transcript is in, the message becomes <code class="docutils literal notranslate"><span class="pre">done</span></code>.</p></li>
+<li><p>The server closes the socket with code <code class="docutils literal notranslate"><span class="pre">1000</span></code>.</p></li>
+</ol>
+<p>Other text frames are ignored. So is a second <code class="docutils literal notranslate"><span class="pre">stop</span></code>.</p>
+<p>The client doesn’t have to wait for that close.</p>
+<ul class="simple">
+<li><p>The socket might close without a <code class="docutils literal notranslate"><span class="pre">stop</span></code>. Maybe the user navigated away, or the network dropped.</p>
+<ul>
+<li><p>The server treats the close as a <code class="docutils literal notranslate"><span class="pre">stop</span></code>.</p></li>
+<li><p>It still finishes the transcript.</p></li>
+</ul>
+</li>
+<li><p>The message completes on the event stream either way.</p></li>
+<li><p>What if the vendor doesn’t respond within the idle timeout, after the client has gone?</p>
+<ul>
+<li><p>The message is marked as an error, with <code class="docutils literal notranslate"><span class="pre">Client</span> <span class="pre">disconnected</span> <span class="pre">before</span> <span class="pre">the</span> <span class="pre">vendor</span> <span class="pre">responded</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="how-a-recording-ends">
+<h2>How a recording ends<a class="headerlink" href="#how-a-recording-ends" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Close</p></th>
+<th class="head"><p>When</p></th>
+<th class="head"><p>The message</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">1000</span></code> done</p></td>
+<td><p>The vendor finished the transcript</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">done</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1011</span></code> ASR error</p></td>
+<td><p>The vendor failed</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">error</span></code>, with the vendor’s error</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">1008</span></code> idle timeout</p></td>
+<td><p>No audio for <code class="docutils literal notranslate"><span class="pre">WS_IDLE_TIMEOUT_MS</span></code> (60 s default) before a <code class="docutils literal notranslate"><span class="pre">stop</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">error</span></code>, saying how long it waited</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1008</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">configuration</span></code> names something this server doesn’t serve</p></td>
+<td><p>None is created</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">1011</span></code></p></td>
+<td><p>The server is missing a credential the configuration needs</p></td>
+<td><p>None is created</p></td>
+</tr>
+</tbody>
+</table>
+<p>When a configuration is refused, the close reason says why.</p>
+<p>Why the idle timeout?</p>
+<ul class="simple">
+<li><p>Vendors cap how many sessions an account can hold open.</p></li>
+<li><p>A socket that stops sending audio without saying <code class="docutils literal notranslate"><span class="pre">stop</span></code> would otherwise keep one of those slots forever.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">WS_IDLE_TIMEOUT_MS</span></code> to <code class="docutils literal notranslate"><span class="pre">0</span></code> to turn it off. See <a class="reference internal" href="../server/configuration.html"><span class="doc">Configuration</span></a>.</p></li>
+</ul>
+<p>A close code tells the recording client how its own socket ended. The full outcome is on the message itself.</p>
+<ul class="simple">
+<li><p>That includes any error text too long for a close reason.</p></li>
+<li><p>Every client sees the message on the event stream.</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="events.html"><span class="doc">Event stream</span></a>, where the transcript arrives</p></li>
+<li><p><a class="reference internal" href="messages.html"><span class="doc">Messages</span></a>, for the message’s fields</p></li>
+<li><p><a class="reference internal" href="evaluation.html"><span class="doc">Eval socket</span></a>, the same audio protocol without a stored message</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="session.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Getting a session</div>
+  </a>
+  <a href="events.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Event stream</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Recording socket</a><ul>
+<li><a class="reference internal" href="#opening-the-socket">Opening the socket</a></li>
+<li><a class="reference internal" href="#sending-audio">Sending audio</a></li>
+<li><a class="reference internal" href="#ending-the-recording">Ending the recording</a></li>
+<li><a class="reference internal" href="#how-a-recording-ends">How a recording ends</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

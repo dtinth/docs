@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Messages &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Eval socket" href="evaluation.html" />
+    <link rel="prev" title="Event stream" href="events.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li><a href="index.html">Building a client</a></li>
+    <li aria-current="page">Messages</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="messages">
+<h1>Messages<a class="headerlink" href="#messages" title="Link to this heading">¶</a></h1>
+<p>A <span class="target" id="index-0"></span>message is one recording’s transcript, as the server holds it.</p>
+<ul class="simple">
+<li><p>Every recording socket creates one.</p></li>
+<li><p>The event stream, <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/messages</span></code> and the webhook all carry the same object.</p></li>
+</ul>
+<section id="the-message-object">
+<h2>The message object<a class="headerlink" href="#the-message-object" title="Link to this heading">¶</a></h2>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6f1c…"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"referenceId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"done"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"final"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Good morning, everyone."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"createdAt"</span><span class="p">:</span><span class="w"> </span><span class="mi">1764405594000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="mi">1764405601000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"configurationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qwen/qwen3-asr-flash-realtime-2026-02-10"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"usage"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"unitPrice"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0001</span><span class="p">,</span><span class="w"> </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="p">}]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">id</span></code></dt><dd><p>The server assigns it when the recording socket opens. Use it for <code class="docutils literal notranslate"><span class="pre">DELETE</span></code>, swipe and winner requests.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">referenceId</span></code></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">reference_id</span></code> the recording client chose, if it sent one. See <a class="reference internal" href="recording.html"><span class="doc">Recording socket</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">status</span></code></dt><dd><p>It’s <code class="docutils literal notranslate"><span class="pre">recording</span></code> while the socket is open and the vendor is working.
+Then it becomes <code class="docutils literal notranslate"><span class="pre">done</span></code> or <code class="docutils literal notranslate"><span class="pre">error</span></code>.
+Picking an eval winner can turn <code class="docutils literal notranslate"><span class="pre">error</span></code> into <code class="docutils literal notranslate"><span class="pre">done</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">partial</span></code></dt><dd><p>The transcript so far, while the vendor is still working on it.
+Each update replaces it.
+It’s removed once <code class="docutils literal notranslate"><span class="pre">final</span></code> arrives.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">final</span></code></dt><dd><p>The finished transcript. It’s present once the vendor has finalised some text.
+While the message is still <code class="docutils literal notranslate"><span class="pre">recording</span></code>, it can be updated again.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">error</span></code></dt><dd><p>Why the message is <code class="docutils literal notranslate"><span class="pre">error</span></code>. It’s only present then.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">createdAt</span></code>, <code class="docutils literal notranslate"><span class="pre">updatedAt</span></code></dt><dd><p>Milliseconds since the Unix epoch.
+<code class="docutils literal notranslate"><span class="pre">updatedAt</span></code> changes on every update.
+The <a class="reference internal" href="index.html#protocol-retention"><span class="std std-ref">24-hour retention</span></a> counts from <code class="docutils literal notranslate"><span class="pre">updatedAt</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">configurationId</span></code></dt><dd><p>The model configuration that produced the current <code class="docutils literal notranslate"><span class="pre">final</span></code>.
+That’s the recording’s own configuration, or the eval winner’s once one is picked.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">usage</span></code></dt><dd><p>What the vendor reported it billed for. It’s a list of <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">sku,</span> <span class="pre">unitPrice,</span> <span class="pre">quantity</span> <span class="pre">}</span></code>.
+It’s absent when the vendor reports nothing.</p>
+</dd>
+</dl>
+<p>Transcripts are tidied before any client sees them. This goes for partials and finals alike.</p>
+<ul class="simple">
+<li><p>Trailing whitespace is removed.</p></li>
+<li><p>Common Thai Unicode encoding mistakes are fixed.</p></li>
+<li><p>Text in other languages is left alone.</p></li>
+</ul>
+</section>
+<section id="reading-messages">
+<h2>Reading messages<a class="headerlink" href="#reading-messages" title="Link to this heading">¶</a></h2>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/messages</span></code></dt><dd><p>Returns <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;messages&quot;:</span> <span class="pre">[</span> <span class="pre">…</span> <span class="pre">]</span> <span class="pre">}</span></code>. That’s every message the server holds for the subject, oldest first.
+It’s the same list a <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> carries.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/messages/:id</span></code></dt><dd><p>Returns the message object, or <code class="docutils literal notranslate"><span class="pre">404</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="deleting-a-message">
+<h2>Deleting a message<a class="headerlink" href="#deleting-a-message" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/messages/:id</span></code> removes the message. It also sends a <code class="docutils literal notranslate"><span class="pre">deleted</span></code> event to every connected client.</p>
+<ul class="simple">
+<li><p>It answers <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;ok&quot;:</span> <span class="pre">true</span> <span class="pre">}</span></code>.</p></li>
+<li><p>Or <code class="docutils literal notranslate"><span class="pre">404</span></code> if there’s no such message. That includes one that has already expired.</p></li>
+</ul>
+</section>
+<section id="swiping-a-message">
+<h2>Swiping a message<a class="headerlink" href="#swiping-a-message" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/messages/:id/swipe</span></code> sends a <code class="docutils literal notranslate"><span class="pre">swiped</span></code> event to every connected client. The event carries the message.</p>
+<ul class="simple">
+<li><p>It changes nothing.</p></li>
+<li><p>It’s how the web app’s swipe-right reaches integrations.</p>
+<ul>
+<li><p>For example, a script on another machine that copies the transcript.</p></li>
+</ul>
+</li>
+<li><p>It answers <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;ok&quot;:</span> <span class="pre">true</span> <span class="pre">}</span></code> or <code class="docutils literal notranslate"><span class="pre">404</span></code>.</p></li>
+</ul>
+</section>
+<section id="replacing-the-answer-with-an-eval-winner">
+<h2>Replacing the answer with an eval winner<a class="headerlink" href="#replacing-the-answer-with-an-eval-winner" title="Link to this heading">¶</a></h2>
+<p>After <a class="reference internal" href="evaluation.html"><span class="doc">comparing configurations</span></a>, a client can make another configuration’s transcript the message’s answer:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">POST</span> <span class="o">/</span><span class="n">messages</span><span class="o">/</span><span class="p">:</span><span class="nb">id</span><span class="o">/</span><span class="n">winner</span>
+<span class="p">{</span> <span class="s2">"configurationId"</span><span class="p">:</span> <span class="s2">"xai/grok-voice-transcribe-2.0"</span><span class="p">,</span> <span class="s2">"transcript"</span><span class="p">:</span> <span class="s2">"Good morning, everyone."</span> <span class="p">}</span>
+</pre></div>
+</div>
+<p>The server then:</p>
+<ol class="arabic simple">
+<li><p>sets <code class="docutils literal notranslate"><span class="pre">final</span></code> to the transcript (tidied as above)</p></li>
+<li><p>sets <code class="docutils literal notranslate"><span class="pre">configurationId</span></code></p></li>
+<li><p>marks the message <code class="docutils literal notranslate"><span class="pre">done</span></code></p></li>
+<li><p>sends an <code class="docutils literal notranslate"><span class="pre">updated</span></code> event</p></li>
+<li><p>calls the <a class="reference internal" href="webhook.html"><span class="doc">webhook</span></a> again</p></li>
+</ol>
+<p>It answers:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">200</span></code> with <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;ok&quot;:</span> <span class="pre">true,</span> <span class="pre">&quot;upload&quot;:</span> <span class="pre">…</span> <span class="pre">}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">400</span></code> when:</p>
+<ul>
+<li><p>the body isn’t valid,</p></li>
+<li><p>the transcript is over 100,000 characters, or</p></li>
+<li><p>the server doesn’t serve <code class="docutils literal notranslate"><span class="pre">configurationId</span></code></p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">404</span></code> when there’s no such message</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">409</span></code> when the message is still <code class="docutils literal notranslate"><span class="pre">recording</span></code></p>
+<ul>
+<li><p>The live session would overwrite the winner moments later.</p></li>
+</ul>
+</li>
+</ul>
+<p>The server can’t check the transcript itself.</p>
+<ul class="simple">
+<li><p>It never saw the eval run.</p></li>
+<li><p>It holds no audio.</p></li>
+</ul>
+<p>The write only ever touches the caller’s own messages.</p>
+<section id="the-upload-field">
+<h3>The <code class="docutils literal notranslate"><span class="pre">upload</span></code> field<a class="headerlink" href="#the-upload-field" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">upload</span></code> is <code class="docutils literal notranslate"><span class="pre">null</span></code> in two cases:</p>
+<ul class="simple">
+<li><p>eval storage isn’t configured, or</p></li>
+<li><p>signing the URLs failed.</p>
+<ul>
+<li><p>The winner is applied first. So storage trouble never fails the pick.</p></li>
+</ul>
+</li>
+</ul>
+<p>When storage is configured, <code class="docutils literal notranslate"><span class="pre">upload</span></code> holds presigned URLs. The client can store this pick there for later analysis:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"vote"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"evalSet"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://…"</span><span class="p">,</span><span class="w"> </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"expiresInSeconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Each URL accepts one <code class="docutils literal notranslate"><span class="pre">PUT</span></code> of <code class="docutils literal notranslate"><span class="pre">application/json</span></code>. It has to start within <code class="docutils literal notranslate"><span class="pre">expiresInSeconds</span></code>.</p>
+<ul class="simple">
+<li><p>The web app always uploads the <code class="docutils literal notranslate"><span class="pre">vote</span></code>.</p>
+<ul>
+<li><p>It records which configuration won.</p></li>
+<li><p>It holds no transcript or audio.</p></li>
+</ul>
+</li>
+<li><p>It uploads the <code class="docutils literal notranslate"><span class="pre">evalSet</span></code> only when the user ticks the box to save it.</p>
+<ul>
+<li><p>This adds the recording as a WAV file.</p></li>
+<li><p>It also adds every candidate’s transcript.</p></li>
+</ul>
+</li>
+</ul>
+<p>Either way, the client uploads straight to the bucket. The audio never passes through the server.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="events.html"><span class="doc">Event stream</span></a></p></li>
+<li><p><a class="reference internal" href="evaluation.html"><span class="doc">Eval socket</span></a></p></li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="events.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Event stream</div>
+  </a>
+  <a href="evaluation.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Eval socket</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Messages</a><ul>
+<li><a class="reference internal" href="#the-message-object">The message object</a></li>
+<li><a class="reference internal" href="#reading-messages">Reading messages</a></li>
+<li><a class="reference internal" href="#deleting-a-message">Deleting a message</a></li>
+<li><a class="reference internal" href="#swiping-a-message">Swiping a message</a></li>
+<li><a class="reference internal" href="#replacing-the-answer-with-an-eval-winner">Replacing the answer with an eval winner</a><ul>
+<li><a class="reference internal" href="#the-upload-field">The <code class="docutils literal notranslate"><span class="pre">upload</span></code> field</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

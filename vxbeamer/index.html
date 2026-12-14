@@ -7,14 +7,14 @@
 
     <title>vxbeamer &#8212; vxbeamer 0.0.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3e69a11e" />
-    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=bcd208e0" />
+    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=9253201a" />
     <script src="_static/documentation_options.js?v=7026087e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/thdocs.js?v=4786390b"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Getting started" href="getting-started.html" /> 
+    <link rel="next" title="Using vxbeamer" href="use/index.html" /> 
   <meta name="generator" content="thdocs">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,109 +58,106 @@
 <p>For most of my transcription needs, I use <a class="reference external" href="https://ai.google.dev/gemini-api/docs/audio">Google Gemini</a> (through the <a class="reference external" href="https://dt.in.th/Lsnr">&#64;lsnr</a> LINE bot) as it provides the highest accuracy. However, it comes with high latency, which makes it somewhat frustrating to use for voice typing scenarios. <em>(It has very high throughput though, e.g., 15 minutes of audio content can be transcribed in less than 20 seconds.)</em></p>
 <p>vxbeamer uses a different workflow: It uses <a class="reference external" href="https://qwen.ai/blog?id=qwen3.5-omni">Qwen3.5 Omni</a> <a class="reference external" href="https://www.alibabacloud.com/help/en/model-studio/realtime">Realtime</a> (via <a class="reference external" href="https://modelstudio.alibabacloud.com/">Alibaba Cloud Model Studio</a>) to transcribe speech in real-time. This trades some accuracy for significantly faster feedback.</p>
 <p>The frontend is a PWA that can be added to the home screen. Tap the record button to transcribe, swipe right to broadcast a transcription as an event (for custom integrations), and swipe left to delete it.</p>
-<p>This project is primarily for personal use and is not designed to be particularly flexible. That said, the setup is documented here: start with <a class="reference internal" href="getting-started.html"><span class="doc">Getting started</span></a>.</p>
+<p>This project is primarily for personal use and is not designed to be particularly flexible. That said, it is documented here.</p>
 </section>
-<section id="architecture">
-<h2>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">¶</a></h2>
+<section id="how-it-fits-together">
+<h2>How it fits together<a class="headerlink" href="#how-it-fits-together" title="Link to this heading">¶</a></h2>
 <img alt="vxbeamer architecture diagram including desktop app" src="_images/architecture.png" />
+<p>vxbeamer has four parts:</p>
 <ul class="simple">
-<li><p><strong>Frontend</strong> — React PWA (<code class="docutils literal notranslate"><span class="pre">apps/website</span></code>), deployed statically (hosted on Vercel)</p></li>
-<li><p><strong>Backend</strong> — Node.js/Hono server (<code class="docutils literal notranslate"><span class="pre">apps/backend</span></code>), deployed via Docker (self-hosted)</p></li>
-<li><p><strong>Desktop app</strong> — Tauri desktop client (<code class="docutils literal notranslate"><span class="pre">apps/desktop</span></code>) that receives backend events and integrates with the local machine (basically, it’s the frontend web app with extra desktop integrations)</p></li>
-<li><p><strong>ASR</strong> — any of the providers on the <a class="reference internal" href="asr-configurations.html"><span class="doc">Model configurations</span></a> page. The default is <code class="docutils literal notranslate"><span class="pre">qwen</span></code> (Qwen3-ASR-Flash Realtime via DashScope, Alibaba Cloud); the overview above describes Qwen Omni Realtime, which <code class="docutils literal notranslate"><span class="pre">ASR_PROVIDER=qwen-omni</span></code> selects</p></li>
-<li><p><strong>Post-processing</strong> — optional; gpt-oss-120b via Groq, for configurations whose output needs formatting cleanup (not needed for Qwen Omni Realtime; the default configuration uses it when <code class="docutils literal notranslate"><span class="pre">GROQ_API_KEY</span></code> is set)</p></li>
-</ul>
-<p>The code lives at <a class="reference external" href="https://github.com/dtinth/vxbeamer">dtinth/vxbeamer</a>. Under <code class="docutils literal notranslate"><span class="pre">apps/</span></code> are the backend, the website, the desktop app and the Android and Wear OS apps; <code class="docutils literal notranslate"><span class="pre">packages/vxasr</span></code> is the ASR client the backend uses.</p>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+<li><p><strong>The server</strong> (<code class="docutils literal notranslate"><span class="pre">apps/backend</span></code>) does the transcribing.</p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="getting-started.html#usage">Usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="getting-started.html#deployment">Deployment</a></li>
+<li><p>You host it yourself. There’s no public instance.</p></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="authentication.html">Authentication</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="authentication.html#user-authentication">User authentication</a></li>
-<li class="toctree-l2"><a class="reference internal" href="authentication.html#pairing-a-client">Pairing a client</a></li>
-<li class="toctree-l2"><a class="reference internal" href="authentication.html#api-keys-personal-access-tokens">API keys (personal access tokens)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="authentication.html#access-tokens">Access tokens</a></li>
+<li><p><strong>The web app</strong> (<code class="docutils literal notranslate"><span class="pre">apps/website</span></code>) records your voice and shows the transcripts.</p>
+<ul>
+<li><p>There’s one hosted copy, at <a class="reference external" href="https://vxbeamer.vercel.app">vxbeamer.vercel.app</a>.</p></li>
+<li><p>It connects to whichever server you pair it with.</p></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="configuration.html#eval-storage">Eval storage</a></li>
+<li><p><strong>The models</strong> are speech-recognition models from several vendors.</p>
+<ul>
+<li><p>We try them against each other.</p></li>
+<li><p>A server can offer several of them.</p></li>
+<li><p>The web app can compare them on the same recording.</p></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api.html#endpoints">Endpoints</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#sse-events">SSE events</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#websocket-protocol">WebSocket protocol</a></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">vxasr</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">packages/vxasr</span></code>) is the library inside the server that talks to the vendors.</p>
+<ul>
+<li><p>It’s published on npm, so you can use it in other projects.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="where-to-start">
+<h2>Where to start<a class="headerlink" href="#where-to-start" title="Link to this heading">¶</a></h2>
+<p>Pick the one that sounds like you.</p>
+<dl class="simple myst">
+<dt><a class="reference internal" href="use/index.html"><span class="doc">Using vxbeamer</span></a></dt><dd><p>You want to record and transcribe. Get access to a server, pair the web app, and start talking.</p>
+</dd>
+<dt><a class="reference internal" href="server/index.html"><span class="doc">Running a server</span></a></dt><dd><p>You want to host vxbeamer for yourself, or for people you know.</p>
+</dd>
+<dt><a class="reference internal" href="protocol/index.html"><span class="doc">Building a client</span></a></dt><dd><p>You want your own code to send audio to a vxbeamer server, or to act on its transcripts.</p>
+</dd>
+<dt><a class="reference internal" href="models/index.html"><span class="doc">Models</span></a></dt><dd><p>You want to know which speech-recognition models vxbeamer can use, and how they compare.</p>
+</dd>
+<dt><a class="reference internal" href="vxasr/index.html"><span class="doc">The vxasr library</span></a></dt><dd><p>You want vxbeamer’s speech-recognition clients in another project, without the server.</p>
+</dd>
+</dl>
+<p>The code lives at <a class="reference external" href="https://github.com/dtinth/vxbeamer">dtinth/vxbeamer</a>.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="use/index.html">Using vxbeamer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="use/index.html#getting-access">Getting access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use/index.html#recording">Recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use/index.html#your-recordings-stay-on-the-device">Your recordings stay on the device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="use/index.html#comparing-models">Comparing models</a></li>
 </ul>
 </li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Speech recognition</span></p>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="asr-configurations.html">Model configurations</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="asr-configurations.html#discovering-them">Discovering them</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="vxasr.html">vxasr</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="vxasr.html#concepts">Concepts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="vxasr.html#the-vxasr-cli">The <code class="docutils literal notranslate"><span class="pre">vxasr</span></code> CLI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="vxasr.html#development">Development</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="asr-vendor-notes.html">ASR model observations</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#fixture">Fixture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#method">Method</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#alibaba-cloud-dashscope-qwen">Alibaba Cloud DashScope — Qwen</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#alibaba-cloud-dashscope-qwen-omni-offline">Alibaba Cloud DashScope — Qwen Omni (offline)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#alibaba-cloud-dashscope-qwen-omni-realtime">Alibaba Cloud DashScope — Qwen Omni (realtime)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#alibaba-cloud-dashscope-fun-asr">Alibaba Cloud DashScope — Fun-ASR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#byteplus-seed-asr">BytePlus — Seed-ASR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#openrouter">OpenRouter</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#meta-direct-realtime-api">Meta (direct realtime API)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#paxa-labs">Paxa Labs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#batch-providers-timing-compared">Batch providers, timing compared</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#google-gemini-3-5-transcribe">Google Gemini 3.5 Transcribe</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#microsoft-mai-transcribe-2-streaming-vercel-ai-gateway">Microsoft MAI-Transcribe-2 Streaming (Vercel AI Gateway)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#typhoon-scb-10x">Typhoon (SCB 10X)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#repeat-runs">Repeat runs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#errors-and-timeouts-observed">Errors and timeouts observed</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#vendor-documented-language-support-for-comparison">Vendor-documented language support, for comparison</a></li>
-<li class="toctree-l2"><a class="reference internal" href="asr-vendor-notes.html#reproducing">Reproducing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="server/index.html">Running a server</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="server/index.html#what-you-need">What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server/index.html#quick-start">Quick start</a></li>
 </ul>
 </li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Apps</span></p>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="apps/backend.html">Backend</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="apps/backend.html#development">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protocol/index.html">Building a client</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="protocol/index.html#the-three-channels">The three channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocol/index.html#subjects">Subjects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocol/index.html#a-recording-end-to-end">A recording, end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocol/index.html#protocol-retention">What the server keeps</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="apps/website.html">Website</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="apps/website.html#keyboard-shortcuts">Keyboard shortcuts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="apps/website.html#development">Development</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="models/index.html">Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="models/index.html#a-configuration-is-what-you-pick">A configuration is what you pick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/index.html#from-a-vendor-to-your-phone">From a vendor to your phone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/index.html#in-this-section">In this section</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="apps/desktop.html">vxbeamer Desktop</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="apps/desktop.html#prerequisites">Prerequisites</a></li>
-<li class="toctree-l2"><a class="reference internal" href="apps/desktop.html#development">Development</a></li>
-<li class="toctree-l2"><a class="reference internal" href="apps/desktop.html#building-for-production">Building for production</a></li>
-<li class="toctree-l2"><a class="reference internal" href="apps/desktop.html#ci">CI</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="apps/watch.html">vxbeamer transmitter</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="apps/watch.html#status">Status</a></li>
-<li class="toctree-l2"><a class="reference internal" href="apps/watch.html#design">Design</a></li>
-<li class="toctree-l2"><a class="reference internal" href="apps/watch.html#tests">Tests</a></li>
-<li class="toctree-l2"><a class="reference internal" href="apps/watch.html#prerequisites">Prerequisites</a></li>
-<li class="toctree-l2"><a class="reference internal" href="apps/watch.html#building">Building</a></li>
-<li class="toctree-l2"><a class="reference internal" href="apps/watch.html#installing">Installing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="apps/watch.html#ci">CI</a></li>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="vxasr/index.html">vxasr</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="vxasr/index.html#concepts">Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vxasr/index.html#the-vxasr-cli">The <code class="docutils literal notranslate"><span class="pre">vxasr</span></code> CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vxasr/index.html#development">Development</a></li>
 </ul>
 </li>
 </ul>
@@ -176,9 +173,9 @@
 
 </main>
 <nav class="thdocs-prev-next" aria-label="Pagination">
-  <a href="getting-started.html" class="thdocs-next">
+  <a href="use/index.html" class="thdocs-next">
     <div class="thdocs-prev-next-label">Next</div>
-    <div class="thdocs-prev-next-title">Getting started</div>
+    <div class="thdocs-prev-next-title">Using vxbeamer</div>
   </a>
 </nav>
             <div class="clearer"></div>
@@ -190,7 +187,8 @@
     <ul>
 <li><a class="reference internal" href="#">vxbeamer</a><ul>
 <li><a class="reference internal" href="#overview">Overview</a></li>
-<li><a class="reference internal" href="#architecture">Architecture</a><ul>
+<li><a class="reference internal" href="#how-it-fits-together">How it fits together</a></li>
+<li><a class="reference internal" href="#where-to-start">Where to start</a><ul>
 </ul>
 </li>
 </ul>
@@ -207,25 +205,25 @@
   <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
     <thdocs-tree id="toctree-root">
       
-      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Guide</span></p>
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="authentication.html">Authentication</a></li>
-<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="use/index.html">Using vxbeamer</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Speech recognition</span></p>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="asr-configurations.html">Model configurations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="vxasr.html">vxasr</a></li>
-<li class="toctree-l1"><a class="reference internal" href="asr-vendor-notes.html">ASR model observations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="server/index.html">Running a server</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Apps</span></p>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="apps/backend.html">Backend</a></li>
-<li class="toctree-l1"><a class="reference internal" href="apps/website.html">Website</a></li>
-<li class="toctree-l1"><a class="reference internal" href="apps/desktop.html">vxbeamer Desktop</a></li>
-<li class="toctree-l1"><a class="reference internal" href="apps/watch.html">vxbeamer transmitter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="protocol/index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="vxasr/index.html">vxasr</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
 <ul>

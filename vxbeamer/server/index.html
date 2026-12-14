@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Running a server &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Sign-in and pairing" href="sign-in.html" />
+    <link rel="prev" title="Using vxbeamer" href="../use/index.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li aria-current="page">Running a server</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="deployment">
+<span id="running-a-server"></span><h1>Running a server<a class="headerlink" href="#deployment" title="Link to this heading">¶</a></h1>
+<p>The vxbeamer server (the backend) is what does the work.</p>
+<ul class="simple">
+<li><p>It receives audio from your devices.</p></li>
+<li><p>It sends that audio to a speech-recognition vendor.</p></li>
+<li><p>It streams the transcripts back to every device you have signed in.</p></li>
+</ul>
+<p>There’s no public instance. To use vxbeamer, you need access to someone’s server. Or you run your own, as described here.</p>
+<p>Once it runs, you pair the web app with it, and any other client you use. Nothing else needs to be installed.</p>
+<section id="what-you-need">
+<h2>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>A speech-recognition vendor key.</strong></p>
+<ul>
+<li><p>The default model is Qwen3-ASR-Flash Realtime.</p></li>
+<li><p>It needs an Alibaba Cloud Model Studio key (<code class="docutils literal notranslate"><span class="pre">DASHSCOPE_API_KEY</span></code>).</p></li>
+<li><p>Other models are listed in <a class="reference internal" href="models.html"><span class="doc">Choosing models</span></a>.</p></li>
+<li><p>Want to try the server without any vendor? Set <code class="docutils literal notranslate"><span class="pre">ASR_PROVIDER=mock</span></code>. It replays a fixed transcript.</p></li>
+</ul>
+</li>
+<li><p><strong>A way to sign in.</strong></p>
+<ul>
+<li><p>An OIDC identity provider, for people.</p></li>
+<li><p>API keys, for scripts. These are optional.</p></li>
+<li><p>See <a class="reference internal" href="sign-in.html"><span class="doc">Sign-in and pairing</span></a>.</p></li>
+</ul>
+</li>
+<li><p><strong>Somewhere to run a Docker container</strong>, reachable over HTTPS.</p>
+<ul>
+<li><p>The web app is served over HTTPS.</p></li>
+<li><p>Browsers don’t let an HTTPS page talk to a plain-HTTP server.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="quick-start">
+<h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">¶</a></h2>
+<p>The server comes as a Docker image, <code class="docutils literal notranslate"><span class="pre">ghcr.io/dtinth/vxbeamer</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">backend</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/dtinth/vxbeamer:latest</span>
+<span class="w">    </span><span class="nt">pull_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">always</span>
+<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+<span class="w">    </span><span class="nt">expose</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8787</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DASHSCOPE_API_KEY</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OIDC_DISCOVERY_URL</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OIDC_CLIENT_ID</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OIDC_SECRET</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">API_KEYS</span>
+</pre></div>
+</div>
+<p>Put it behind a reverse proxy. The proxy should terminate HTTPS and forward WebSocket upgrades. Then:</p>
+<ol class="arabic simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">OIDC_SECRET</span></code> to a long random string.</p>
+<ul class="simple">
+<li><p>It signs every session.</p></li>
+<li><p>The default, <code class="docutils literal notranslate"><span class="pre">local-dev-secret</span></code>, is only fit for local development.</p></li>
+</ul>
+</li>
+<li><p>Point <code class="docutils literal notranslate"><span class="pre">OIDC_DISCOVERY_URL</span></code> and <code class="docutils literal notranslate"><span class="pre">OIDC_CLIENT_ID</span></code> at your identity provider.</p>
+<ul class="simple">
+<li><p>Register <code class="docutils literal notranslate"><span class="pre">https://&lt;your-server&gt;/pair</span></code> with it as a redirect URI. See <a class="reference internal" href="sign-in.html"><span class="doc">Sign-in and pairing</span></a>.</p></li>
+</ul>
+</li>
+<li><p>Check that <code class="docutils literal notranslate"><span class="pre">https://&lt;your-server&gt;/healthz</span></code> answers <code class="docutils literal notranslate"><span class="pre">{&quot;ok&quot;:true}</span></code>.</p></li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">https://&lt;your-server&gt;/pair</span></code> and sign in.</p>
+<ul class="simple">
+<li><p>Then pair the web app with the link it shows. See <a class="reference internal" href="../use/index.html"><span class="doc">Using vxbeamer</span></a>.</p></li>
+</ul>
+</li>
+</ol>
+<p>Every setting is an environment variable. The full list is on the <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> page.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="../use/index.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Using vxbeamer</div>
+  </a>
+  <a href="sign-in.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Sign-in and pairing</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Running a server</a><ul>
+<li><a class="reference internal" href="#what-you-need">What you need</a></li>
+<li><a class="reference internal" href="#quick-start">Quick start</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Running a server</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#quick-start">Quick start</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../protocol/index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

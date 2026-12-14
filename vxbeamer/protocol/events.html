@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Event stream &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Messages" href="messages.html" />
+    <link rel="prev" title="Recording socket" href="recording.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li><a href="index.html">Building a client</a></li>
+    <li aria-current="page">Event stream</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="event-stream">
+<h1>Event stream<a class="headerlink" href="#event-stream" title="Link to this heading">¶</a></h1>
+<p>The <span class="target" id="index-0"></span>event stream lives at <code class="docutils literal notranslate"><span class="pre">/sse</span></code>. It tells a client what’s in the subject’s message log, and how it changes.</p>
+<p>It’s a <a class="reference external" href="https://html.spec.whatwg.org/multipage/server-sent-events.html">Server-Sent Events</a> stream. So a browser can read it with <code class="docutils literal notranslate"><span class="pre">EventSource</span></code>.</p>
+<section id="connecting">
+<h2>Connecting<a class="headerlink" href="#connecting" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>GET /sse?access_token=&lt;token&gt;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">EventSource</span></code> can’t set headers. That’s why the token goes in the query string.</p></li>
+<li><p>If your client can send headers, an <code class="docutils literal notranslate"><span class="pre">Authorization:</span> <span class="pre">Bearer</span></code> header works too.</p></li>
+</ul>
+<p>What comes down the stream:</p>
+<ul class="simple">
+<li><p>Every event is a single <code class="docutils literal notranslate"><span class="pre">data:</span></code> line.</p>
+<ul>
+<li><p>It holds one JSON object with a <code class="docutils literal notranslate"><span class="pre">type</span></code> field.</p></li>
+<li><p>There’s no <code class="docutils literal notranslate"><span class="pre">event:</span></code> name and no <code class="docutils literal notranslate"><span class="pre">id:</span></code>.</p></li>
+</ul>
+</li>
+<li><p>Every 15 seconds, the server also writes a <code class="docutils literal notranslate"><span class="pre">:</span> <span class="pre">keepalive</span></code> comment.</p>
+<ul>
+<li><p>This stops proxies from closing an idle stream.</p></li>
+<li><p>An SSE client just ignores it.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="events">
+<h2>Events<a class="headerlink" href="#events" title="Link to this heading">¶</a></h2>
+<section id="snapshot">
+<h3><code class="docutils literal notranslate"><span class="pre">snapshot</span></code><a class="headerlink" href="#snapshot" title="Link to this heading">¶</a></h3>
+<p>This is the first event on every connection. It holds every message the server has for the subject right now, oldest first.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"snapshot"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"messages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="cm">/* message objects */</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="created">
+<h3><code class="docutils literal notranslate"><span class="pre">created</span></code><a class="headerlink" href="#created" title="Link to this heading">¶</a></h3>
+<p>A recording socket opened, and its message was created. The message has <code class="docutils literal notranslate"><span class="pre">status:</span> <span class="pre">&quot;recording&quot;</span></code>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"created"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* message object */</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="updated">
+<h3><code class="docutils literal notranslate"><span class="pre">updated</span></code><a class="headerlink" href="#updated" title="Link to this heading">¶</a></h3>
+<p>A message changed. For example:</p>
+<ul class="simple">
+<li><p>a new partial or final transcript</p></li>
+<li><p>a status change</p></li>
+<li><p>an eval winner replacing the answer</p></li>
+</ul>
+<p>The event carries the <strong>whole message</strong> as it is now. So replace the client’s copy. Don’t merge fields into it.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"updated"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* message object */</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="deleted">
+<h3><code class="docutils literal notranslate"><span class="pre">deleted</span></code><a class="headerlink" href="#deleted" title="Link to this heading">¶</a></h3>
+<p>A message was deleted with <code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/messages/:id</span></code>. It could be from this device or another one.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deleted"</span><span class="p">,</span><span class="w"> </span><span class="nt">"messageId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="swiped">
+<h3><code class="docutils literal notranslate"><span class="pre">swiped</span></code><a class="headerlink" href="#swiped" title="Link to this heading">¶</a></h3>
+<p>Someone swiped a message to send it to integrations. See <a class="reference internal" href="messages.html"><span class="doc">Messages</span></a>.</p>
+<ul class="simple">
+<li><p>The message itself doesn’t change.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eventId</span></code> is new for every swipe. So a listener can tell two swipes of the same message apart.</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"swiped"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"eventId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* message object */</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="keeping-a-client-in-sync">
+<h2>Keeping a client in sync<a class="headerlink" href="#keeping-a-client-in-sync" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Treat each <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> as the whole truth. It replaces whatever the client had.</p></li>
+<li><p>Then apply <code class="docutils literal notranslate"><span class="pre">created</span></code>, <code class="docutils literal notranslate"><span class="pre">updated</span></code> and <code class="docutils literal notranslate"><span class="pre">deleted</span></code> in order.</p></li>
+</ol>
+<p>There’s no resume. If the stream drops, just reconnect.</p>
+<ul class="simple">
+<li><p>The new connection starts with a fresh <code class="docutils literal notranslate"><span class="pre">snapshot</span></code>.</p></li>
+<li><p>That snapshot covers any events you missed in between.</p></li>
+<li><p>A message might be in an earlier snapshot but missing from the new one. That means it was either deleted or has expired (see <a class="reference internal" href="index.html#protocol-retention"><span class="std std-ref">What the server keeps</span></a>).</p>
+<ul>
+<li><p>The stream doesn’t say which.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="filtering">
+<h2>Filtering<a class="headerlink" href="#filtering" title="Link to this heading">¶</a></h2>
+<p>Want only some event types? Add <code class="docutils literal notranslate"><span class="pre">?events=</span></code> with a comma-separated list:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>GET /sse?access_token=&lt;token&gt;&amp;events=swiped
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>A filtered stream skips the <code class="docutils literal notranslate"><span class="pre">snapshot</span></code>.</p></li>
+<li><p>This suits a script that only acts on swipes.</p>
+<ul>
+<li><p>For example, one that copies a swiped transcript to the clipboard of the machine it runs on.</p></li>
+</ul>
+</li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="messages.html"><span class="doc">Messages</span></a>, for the message object</p></li>
+<li><p><a class="reference internal" href="webhook.html"><span class="doc">Webhook</span></a>, to be called instead of keeping a stream open</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="recording.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Recording socket</div>
+  </a>
+  <a href="messages.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Messages</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Event stream</a><ul>
+<li><a class="reference internal" href="#connecting">Connecting</a></li>
+<li><a class="reference internal" href="#events">Events</a><ul>
+<li><a class="reference internal" href="#snapshot"><code class="docutils literal notranslate"><span class="pre">snapshot</span></code></a></li>
+<li><a class="reference internal" href="#created"><code class="docutils literal notranslate"><span class="pre">created</span></code></a></li>
+<li><a class="reference internal" href="#updated"><code class="docutils literal notranslate"><span class="pre">updated</span></code></a></li>
+<li><a class="reference internal" href="#deleted"><code class="docutils literal notranslate"><span class="pre">deleted</span></code></a></li>
+<li><a class="reference internal" href="#swiped"><code class="docutils literal notranslate"><span class="pre">swiped</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#keeping-a-client-in-sync">Keeping a client in sync</a></li>
+<li><a class="reference internal" href="#filtering">Filtering</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

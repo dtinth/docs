@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Sign-in and pairing &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Choosing models" href="models.html" />
+    <link rel="prev" title="Running a server" href="index.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li><a href="index.html">Running a server</a></li>
+    <li aria-current="page">Sign-in and pairing</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="sign-in-and-pairing">
+<h1>Sign-in and pairing<a class="headerlink" href="#sign-in-and-pairing" title="Link to this heading">¶</a></h1>
+<p>A vxbeamer server has two ways in:</p>
+<ul class="simple">
+<li><p><strong>People</strong> sign in with an OIDC identity provider.</p>
+<ul>
+<li><p>They do it on the server’s own <code class="docutils literal notranslate"><span class="pre">/pair</span></code> page.</p></li>
+<li><p>Then they pair each client they use.</p></li>
+</ul>
+</li>
+<li><p><strong>Scripts</strong> use an API key.</p></li>
+</ul>
+<p>Both end up with the same short-lived access token. So the rest of the server doesn’t care which way was used.</p>
+<p>Writing a client? The details of tokens are in <a class="reference internal" href="../protocol/session.html"><span class="doc">Getting a session</span></a>.</p>
+<section id="the-identity-provider">
+<h2>The identity provider<a class="headerlink" href="#the-identity-provider" title="Link to this heading">¶</a></h2>
+<p>The server runs the OIDC sign-in itself, on its <code class="docutils literal notranslate"><span class="pre">/pair</span></code> page. Clients never talk to the identity provider. They only receive a pairing link.</p>
+<p>The provider must do these five things:</p>
+<ol class="arabic simple">
+<li><p><strong>Publish a discovery document.</strong></p>
+<ul class="simple">
+<li><p>It goes at the standard <code class="docutils literal notranslate"><span class="pre">/.well-known/openid-configuration</span></code> path.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">OIDC_DISCOVERY_URL</span></code> to it.</p></li>
+</ul>
+</li>
+<li><p><strong>Allow a public client using PKCE.</strong></p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">/pair</span></code> page runs the authorization code flow in the browser.</p></li>
+<li><p>It uses an S256 code challenge and no client secret.</p></li>
+<li><p>It asks for the <code class="docutils literal notranslate"><span class="pre">openid</span> <span class="pre">profile</span></code> scopes.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">OIDC_CLIENT_ID</span></code> to the client’s id.</p></li>
+<li><p>If the ID token’s audience is different from that id, also set <code class="docutils literal notranslate"><span class="pre">OIDC_AUDIENCE</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Accept <code class="docutils literal notranslate"><span class="pre">https://&lt;your-server&gt;/pair</span></code> as a redirect URI.</strong></p>
+<ul class="simple">
+<li><p>Register it as an exact match, not a wildcard.</p></li>
+<li><p>Is the server behind a proxy, and shouldn’t use the address it sees? Set <code class="docutils literal notranslate"><span class="pre">PUBLIC_URL</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Allow cross-origin requests to its token endpoint</strong> from your server’s origin.</p>
+<ul class="simple">
+<li><p>That’s because the <code class="docutils literal notranslate"><span class="pre">/pair</span></code> page calls it from the browser.</p></li>
+</ul>
+</li>
+<li><p><strong>Only issue tokens to people who should get in.</strong></p>
+<ul class="simple">
+<li><p>vxbeamer has no user list of its own.</p></li>
+<li><p>Anyone the provider signs in can use the server.</p></li>
+<li><p>Each person (each <code class="docutils literal notranslate"><span class="pre">sub</span></code>) gets their own separate set of messages.</p></li>
+</ul>
+</li>
+</ol>
+<p><a class="reference external" href="https://goauthentik.io">Authentik</a> meets all of these. It’s a self-hosted, open-source identity provider.</p>
+</section>
+<section id="pairing-a-client">
+<span id="id1"></span><h2>Pairing a client<a class="headerlink" href="#pairing-a-client" title="Link to this heading">¶</a></h2>
+<p>Clients don’t sign in themselves. They pair:</p>
+<ol class="arabic simple">
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">https://&lt;your-server&gt;/pair</span></code> in any browser and sign in.</p></li>
+<li><p>The page shows a one-time pairing link and its QR code.</p></li>
+<li><p>In the client, paste the link or scan the QR code.</p>
+<ul class="simple">
+<li><p>In the web app, both are in Settings. See <a class="reference internal" href="../use/index.html"><span class="doc">Using vxbeamer</span></a>.</p></li>
+</ul>
+</li>
+</ol>
+<p>A few things about the link:</p>
+<ul class="simple">
+<li><p>It’s meant for a client. Opening it in a browser does nothing, except say it’s a pairing link.</p></li>
+<li><p>It carries the server’s address and a 12-character code.</p></li>
+<li><p>The client redeems the code for its own session.</p></li>
+<li><p>Codes are valid for two minutes, and work once.</p></li>
+<li><p>Codes are kept in memory. So a server running several instances would need to share them.</p></li>
+</ul>
+</section>
+<section id="api-keys">
+<h2>API keys<a class="headerlink" href="#api-keys" title="Link to this heading">¶</a></h2>
+<p>For scripts, set <code class="docutils literal notranslate"><span class="pre">API_KEYS</span></code> to <code class="docutils literal notranslate"><span class="pre">&lt;sub&gt;:&lt;key&gt;</span></code> pairs, separated by commas:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">API_KEYS</span><span class="o">=</span><span class="n">your</span><span class="o">-</span><span class="n">sub</span><span class="o">-</span><span class="n">claim</span><span class="p">:</span><span class="n">my</span><span class="o">-</span><span class="n">secret</span><span class="o">-</span><span class="n">key</span><span class="p">,</span><span class="n">your</span><span class="o">-</span><span class="n">sub</span><span class="o">-</span><span class="n">claim</span><span class="p">:</span><span class="n">another</span><span class="o">-</span><span class="n">secret</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;sub&gt;</span></code> decides whose messages the script sees and creates.</p>
+<ul class="simple">
+<li><p>To share your messages with a script, use your own OIDC <code class="docutils literal notranslate"><span class="pre">sub</span></code>.</p></li>
+<li><p>To find it, pair the web app and open Settings (⚙️). Copy it from the “Signed in” section.</p></li>
+<li><p>A person can have several keys. That’s handy for rotation, or for different scripts.</p></li>
+</ul>
+<p>A script swaps its key for an access token before calling anything else. See <a class="reference internal" href="../protocol/session.html"><span class="doc">Getting a session</span></a>.</p>
+</section>
+<section id="the-session-secret">
+<h2>The session secret<a class="headerlink" href="#the-session-secret" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">OIDC_SECRET</span></code> signs every access and refresh token the server issues.</p>
+<ul class="simple">
+<li><p>Set it to a long random string.</p></li>
+<li><p>Changing it signs every client out. Each one has to pair again.</p></li>
+</ul>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="index.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Running a server</div>
+  </a>
+  <a href="models.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Choosing models</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Sign-in and pairing</a><ul>
+<li><a class="reference internal" href="#the-identity-provider">The identity provider</a></li>
+<li><a class="reference internal" href="#pairing-a-client">Pairing a client</a></li>
+<li><a class="reference internal" href="#api-keys">API keys</a></li>
+<li><a class="reference internal" href="#the-session-secret">The session secret</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../protocol/index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

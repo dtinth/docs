@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Model configurations &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="vxasr" href="../vxasr/index.html" />
+    <link rel="prev" title="Models" href="index.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li><a href="index.html">Models</a></li>
+    <li aria-current="page">Model configurations</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="model-configurations">
+<h1>Model configurations<a class="headerlink" href="#model-configurations" title="Link to this heading">¶</a></h1>
+<p>This page lists every configuration <code class="docutils literal notranslate"><span class="pre">vxasr</span></code> ships. For each one, you’ll see what it needs and how it compares to the others.</p>
+<p>A server picks from these. See <a class="reference internal" href="../server/models.html"><span class="doc">Choosing models</span></a>.</p>
+<p>A configuration is three things:</p>
+<ul class="simple">
+<li><p>a provider</p></li>
+<li><p>a model</p></li>
+<li><p>the post-processing chain applied to it</p></li>
+</ul>
+<p>Post-processing is part of what a configuration <em>is</em>. It’s not a flag you set on a request.</p>
+<ul class="simple">
+<li><p>So a model on its own and the same model with Groq formatting are two separate configurations.</p></li>
+<li><p>You can select either one.</p></li>
+<li><p>You can compare them on equal terms.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration id</p></th>
+<th class="head"><p>Needs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qwen/qwen3-asr-flash-realtime-2025-10-27</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DASHSCOPE_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qwen/qwen3-asr-flash-realtime-2025-10-27+groq</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DASHSCOPE_API_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">GROQ_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qwen/qwen3-asr-flash-realtime-2026-02-10</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DASHSCOPE_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qwen/qwen3-asr-flash-realtime-2026-02-10+groq</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DASHSCOPE_API_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">GROQ_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qwen-omni/qwen3.5-omni-flash-realtime-2026-03-15</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DASHSCOPE_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qwen-omni/qwen3.5-omni-plus-realtime-2026-03-15</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DASHSCOPE_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qwen-omni/qwen3-omni-flash-realtime-2025-12-01</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DASHSCOPE_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qwen-omni/qwen3.8-omni-flash-realtime</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DASHSCOPE_API_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">DASHSCOPE_WORKSPACE_ID</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qwen-audio/qwen-audio-3.1-asr-flash-message</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DASHSCOPE_API_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">DASHSCOPE_WORKSPACE_ID</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qwen-audio/qwen-audio-3.1-asr-flash-streaming</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DASHSCOPE_API_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">DASHSCOPE_WORKSPACE_ID</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">byteplus/bigmodel_nostream</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BYTEPLUS_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">byteplus/bigmodel_nostream+groq</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BYTEPLUS_API_KEY</span></code>, <code class="docutils literal notranslate"><span class="pre">GROQ_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">openai/gpt-live-transcribe</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OPENAI_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xai/grok-voice-transcribe-2.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XAI_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">elevenlabs/scribe_v2_realtime</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ELEVENLABS_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">iapp/chinda-asr-realtime-v1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IAPP_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">openrouter/microsoft/mai-transcribe-2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OPENROUTER_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">openrouter/meta/muse-voice-transcribe-1.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OPENROUTER_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">openrouter/microsoft/mai-transcribe-1.5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OPENROUTER_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">openrouter/google/gemini-3.5-transcribe</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OPENROUTER_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">paxa/paxa-stt-lite-v1-preview</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PAXA_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">paxa/paxa-stt-lite-realtime-v1-preview</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PAXA_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">meta/muse-voice-transcribe-1.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">META_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gemini/gemini-3.5-transcribe-live</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GEMINI_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ai-gateway/microsoft/mai-transcribe-2-streaming</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AI_GATEWAY_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mock/mock</span></code></p></td>
+<td><p>nothing</p></td>
+</tr>
+</tbody>
+</table>
+<section id="why-ids-are-pinned">
+<h2>Why ids are pinned<a class="headerlink" href="#why-ids-are-pinned" title="Link to this heading">¶</a></h2>
+<p>Most Qwen model ids are dated snapshots, not floating ones.</p>
+<ul class="simple">
+<li><p>The vendor repoints undated ids without notice.</p></li>
+<li><p>That would make a vote name a moving target.</p></li>
+</ul>
+<p>There are three exceptions, because the vendor lists them with no snapshot id yet:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">qwen-omni/qwen3.8-omni-flash-realtime</span></code></p></li>
+<li><p>the two <code class="docutils literal notranslate"><span class="pre">qwen-audio/*</span></code> ids</p></li>
+</ul>
+</section>
+<section id="notes-on-each-vendor">
+<h2>Notes on each vendor<a class="headerlink" href="#notes-on-each-vendor" title="Link to this heading">¶</a></h2>
+<section id="qwen-omni">
+<h3>Qwen Omni<a class="headerlink" href="#qwen-omni" title="Link to this heading">¶</a></h3>
+<p>The Qwen Omni models don’t need a <code class="docutils literal notranslate"><span class="pre">+groq</span></code> variant.</p>
+<ul class="simple">
+<li><p>Their output is already well-formatted.</p>
+<ul>
+<li><p>Thai words come out in Thai.</p></li>
+<li><p>Product names come out in Latin letters.</p></li>
+</ul>
+</li>
+<li><p>That’s exactly what Groq formatting was tidying up for the plain ASR models.</p></li>
+<li><p>Running Groq on top of Omni’s output measurably added nothing.</p></li>
+</ul>
+</section>
+<section id="byteplus">
+<h3>BytePlus<a class="headerlink" href="#byteplus" title="Link to this heading">¶</a></h3>
+<p>BytePlus has two modes, at two endpoints. Only <code class="docutils literal notranslate"><span class="pre">bigmodel_nostream</span></code> accepts a language.</p>
+<ul class="simple">
+<li><p>The bi-directional <code class="docutils literal notranslate"><span class="pre">bigmodel</span></code> mode covers Mandarin, English and a few Chinese dialects. Nothing else.</p>
+<ul>
+<li><p>On any other language, it returns confident nonsense.</p></li>
+</ul>
+</li>
+<li><p>That’s why only <code class="docutils literal notranslate"><span class="pre">bigmodel_nostream</span></code> is offered as a configuration.</p></li>
+<li><p>The provider still serves <code class="docutils literal notranslate"><span class="pre">bigmodel</span></code>, for deployments in those languages.</p></li>
+</ul>
+<p>Set <code class="docutils literal notranslate"><span class="pre">BYTEPLUS_LANGUAGE</span></code>, for example to <code class="docutils literal notranslate"><span class="pre">th-TH</span></code>.</p>
+<ul class="simple">
+<li><p>If you don’t, BytePlus falls back to that same Chinese/English default set.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">bigmodel_nostream</span></code> only returns results after 15 s of audio, or after the final packet.</p>
+<ul class="simple">
+<li><p>So it gives few or no partial transcripts.</p></li>
+<li><p>It’s tuned for accuracy, not low latency.</p></li>
+</ul>
+</section>
+<section id="openrouter">
+<h3>OpenRouter<a class="headerlink" href="#openrouter" title="Link to this heading">¶</a></h3>
+<p>OpenRouter works differently from every other provider here.</p>
+<ul class="simple">
+<li><p>It’s a batch HTTP endpoint, not a live socket.</p></li>
+<li><p>It fans out to many backing vendors, under one key.</p></li>
+<li><p>The whole clip is sent as one file, once recording stops.</p>
+<ul>
+<li><p>So there’s no partial transcript.</p></li>
+</ul>
+</li>
+</ul>
+<p>Four models are declared. Each one was tried live on the same test recording.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">microsoft/mai-transcribe-2</span></code> is the default.</p>
+<ul>
+<li><p>When the three were finally timed against each other, not just compared on transcript, it was the fastest and the cheapest.</p></li>
+<li><p>Its transcript matched the best of them.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">meta/muse-voice-transcribe-1.0</span></code> was the default before that, on transcript quality.</p>
+<ul>
+<li><p>Then it turned out to be four times slower than the others.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">microsoft/mai-transcribe-1.5</span></code> was the original pick, from a comparison of 19 models.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">google/gemini-3.5-transcribe</span></code> is the Gemini model described below, called as a batch request.</p></li>
+</ul>
+</section>
+<section id="meta">
+<h3>Meta<a class="headerlink" href="#meta" title="Link to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">meta</span></code> provider talks to that same <code class="docutils literal notranslate"><span class="pre">muse-voice-transcribe-1.0</span></code> model directly.</p>
+<ul class="simple">
+<li><p>It uses Meta’s own realtime WebSocket endpoint, instead of OpenRouter’s batch wrapper.</p></li>
+<li><p>So it’s the only configuration of this model that actually streams partial transcripts.</p></li>
+</ul>
+<p>It was tried live on the same test recording. Compared with the OpenRouter route for the same model:</p>
+<ul class="simple">
+<li><p>The transcript came back slightly less accurate, on that one clip.</p></li>
+<li><p>Usage is billed in whole seconds, rounded up.</p>
+<ul>
+<li><p>OpenRouter bills a fractional cost instead.</p></li>
+</ul>
+</li>
+</ul>
+<p>So it’s a real tradeoff, not a strict upgrade. That’s why both configurations are kept.</p>
+</section>
+<section id="paxa-labs">
+<h3>Paxa Labs<a class="headerlink" href="#paxa-labs" title="Link to this heading">¶</a></h3>
+<p>Paxa Labs is a batch endpoint too.</p>
+<ul class="simple">
+<li><p>But it takes JSON, with the audio base64-encoded.</p></li>
+<li><p>It doesn’t use a multipart upload.</p></li>
+</ul>
+<p>Of all the models compared on the same test recordings, it’s the only one that needed no instruction to behave.</p>
+<ul class="simple">
+<li><p>No filler tags.</p></li>
+<li><p>No spaces inserted between Thai words.</p></li>
+<li><p>No English translated into Thai.</p></li>
+<li><p>Byte-identical output across repeated runs of every clip.</p></li>
+</ul>
+<p>It costs roughly four times <code class="docutils literal notranslate"><span class="pre">mai-transcribe-2</span></code>, for near-identical speed. So it’s offered alongside, not as a default.</p>
+<p>By default, the vendor spells numbers out as spoken. Set <code class="docutils literal notranslate"><span class="pre">PAXA_CONVENTION=written</span></code> to change how it writes things:</p>
+<ul class="simple">
+<li><p>Numbers come out as digits.</p></li>
+<li><p>It uses the Thai repetition mark.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">paxa/paxa-stt-lite-realtime-v1-preview</span></code> is Paxa’s realtime WebSocket.</p>
+<ul class="simple">
+<li><p>The vendor detects the end of speech.</p>
+<ul>
+<li><p>So the final transcript arrives about 55 ms after the recording ends.</p></li>
+</ul>
+</li>
+<li><p>It costs 1.5 times the batch rate.</p></li>
+<li><p>You’re charged for the whole connection, silence included.</p></li>
+</ul>
+</section>
+<section id="gemini">
+<h3>Gemini<a class="headerlink" href="#gemini" title="Link to this heading">¶</a></h3>
+<p>Gemini 3.5 Transcribe is offered two ways.</p>
+<ul class="simple">
+<li><p><strong>Through OpenRouter</strong>, it’s a batch call.</p>
+<ul>
+<li><p>It’s accurate and cheap.</p></li>
+<li><p>But it takes 4–6 s per request, whatever the clip length.</p></li>
+</ul>
+</li>
+<li><p><strong>The <code class="docutils literal notranslate"><span class="pre">gemini</span></code> provider</strong> uses the Live model instead.</p>
+<ul>
+<li><p>It runs in push-to-talk mode, with smart transcription. That removes fillers and false starts.</p></li>
+<li><p>Partial transcripts come about every 0.5 s.</p></li>
+<li><p>The final one comes 0.3–0.6 s after the audio ends.</p></li>
+<li><p>A Live session can stream for 10 minutes at most.</p></li>
+</ul>
+</li>
+</ul>
+<p>One caveat, from tests on clips joined from separate recordings:</p>
+<ul class="simple">
+<li><p>Push-to-talk with smart transcription sometimes dropped a later sentence.</p></li>
+</ul>
+</section>
+<section id="vercel-ai-gateway">
+<h3>Vercel AI Gateway<a class="headerlink" href="#vercel-ai-gateway" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ai-gateway/microsoft/mai-transcribe-2-streaming</span></code> is the streaming version of MAI-Transcribe-2.</p>
+<ul class="simple">
+<li><p>It’s only offered through the Vercel AI Gateway.</p></li>
+<li><p>It’s reached with the AI SDK’s <code class="docutils literal notranslate"><span class="pre">experimental_streamTranscribe</span></code>.</p></li>
+<li><p>Partial transcripts come about every 0.3 s.</p></li>
+<li><p>The final one comes 0.33–0.49 s after the audio ends.</p></li>
+<li><p>On clips with pauses between sentences, it kept every sentence.</p></li>
+<li><p>It costs $0.54 per hour of audio.</p></li>
+</ul>
+</section>
+</section>
+<section id="using-ids-in-a-url">
+<h2>Using ids in a URL<a class="headerlink" href="#using-ids-in-a-url" title="Link to this heading">¶</a></h2>
+<p>Ids contain <code class="docutils literal notranslate"><span class="pre">+</span></code>. In a query string, <code class="docutils literal notranslate"><span class="pre">+</span></code> decodes to a space.</p>
+<ul class="simple">
+<li><p>So clients must URL-encode ids.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">URLSearchParams</span></code> does this for you.</p></li>
+</ul>
+<p>Several ids also contain <code class="docutils literal notranslate"><span class="pre">/</span></code>, for example <code class="docutils literal notranslate"><span class="pre">openrouter/microsoft/mai-transcribe-1.5</span></code>.</p>
+<ul class="simple">
+<li><p>That needs no special handling in a query string value.</p></li>
+</ul>
+</section>
+<section id="which-configurations-are-selectable">
+<h2>Which configurations are selectable<a class="headerlink" href="#which-configurations-are-selectable" title="Link to this heading">¶</a></h2>
+<p>By default, a configuration is selectable once the environment has every credential it needs.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mock/mock</span></code> needs none, so it’s always selectable.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">ASR_CONFIGURATIONS</span></code> to pin the list down yourself.</p></li>
+</ul>
+<p>Some requests get closed before any message is created:</p>
+<ul class="simple">
+<li><p>If a request names an unknown or disabled configuration, it’s closed with code <code class="docutils literal notranslate"><span class="pre">1008</span></code>.</p></li>
+<li><p>If it names one whose credentials are missing, it’s closed with <code class="docutils literal notranslate"><span class="pre">1011</span></code>.</p>
+<ul>
+<li><p>That’s a server misconfiguration.</p></li>
+</ul>
+</li>
+</ul>
+<p>A client can ask a running server which of these it serves. See <a class="reference internal" href="../protocol/evaluation.html"><span class="doc">Eval socket</span></a>.</p>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="index.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Models</div>
+  </a>
+  <a href="../vxasr/index.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">vxasr</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Model configurations</a><ul>
+<li><a class="reference internal" href="#why-ids-are-pinned">Why ids are pinned</a></li>
+<li><a class="reference internal" href="#notes-on-each-vendor">Notes on each vendor</a><ul>
+<li><a class="reference internal" href="#qwen-omni">Qwen Omni</a></li>
+<li><a class="reference internal" href="#byteplus">BytePlus</a></li>
+<li><a class="reference internal" href="#openrouter">OpenRouter</a></li>
+<li><a class="reference internal" href="#meta">Meta</a></li>
+<li><a class="reference internal" href="#paxa-labs">Paxa Labs</a></li>
+<li><a class="reference internal" href="#gemini">Gemini</a></li>
+<li><a class="reference internal" href="#vercel-ai-gateway">Vercel AI Gateway</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#using-ids-in-a-url">Using ids in a URL</a></li>
+<li><a class="reference internal" href="#which-configurations-are-selectable">Which configurations are selectable</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../protocol/index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Operating a server &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Building a client" href="../protocol/index.html" />
+    <link rel="prev" title="Configuration" href="configuration.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li><a href="index.html">Running a server</a></li>
+    <li aria-current="page">Operating a server</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="operating-a-server">
+<h1>Operating a server<a class="headerlink" href="#operating-a-server" title="Link to this heading">¶</a></h1>
+<p>Things worth knowing once a server is running.</p>
+<section id="it-is-not-an-archive">
+<h2>It is not an archive<a class="headerlink" href="#it-is-not-an-archive" title="Link to this heading">¶</a></h2>
+<p>The server keeps messages <strong>in memory</strong>, for <strong>24 hours after they last changed</strong>.</p>
+<ul class="simple">
+<li><p>A restart loses them all.</p></li>
+<li><p>Nothing is ever written to disk.</p></li>
+<li><p>Audio is never stored at all. The server passes it to the vendor and forgets it.</p></li>
+</ul>
+<p>The clients keep their own copies.</p>
+<ul class="simple">
+<li><p>The web app saves each recording and its transcript on the device.</p></li>
+<li><p>So a memo outlives the server’s copy. See <a class="reference internal" href="../use/index.html"><span class="doc">Using vxbeamer</span></a>.</p></li>
+<li><p>Want transcripts kept somewhere else as well? Have the server send them on with a <a class="reference internal" href="../protocol/webhook.html"><span class="doc">webhook</span></a>.</p></li>
+</ul>
+</section>
+<section id="vendor-connections">
+<h2>Vendor connections<a class="headerlink" href="#vendor-connections" title="Link to this heading">¶</a></h2>
+<p>Most vendors cap how many streaming sessions an account can hold open at once.</p>
+<p>So the server closes a recording that sends no audio for <code class="docutils literal notranslate"><span class="pre">WS_IDLE_TIMEOUT_MS</span></code>. That’s 60 seconds by default.</p>
+<ul class="simple">
+<li><p>This way, a client that disappears mid-recording doesn’t hold one of those sessions forever.</p></li>
+<li><p>The server does the same when a client disconnects and the vendor then never answers.</p></li>
+</ul>
+</section>
+<section id="behind-a-proxy">
+<h2>Behind a proxy<a class="headerlink" href="#behind-a-proxy" title="Link to this heading">¶</a></h2>
+<p>The proxy must:</p>
+<ul class="simple">
+<li><p>forward WebSocket upgrades on <code class="docutils literal notranslate"><span class="pre">/ws</span></code> and <code class="docutils literal notranslate"><span class="pre">/asr/eval</span></code></p></li>
+<li><p>not buffer <code class="docutils literal notranslate"><span class="pre">/sse</span></code>, which is a long-lived stream</p></li>
+</ul>
+<p>The server sends a keepalive on <code class="docutils literal notranslate"><span class="pre">/sse</span></code> every 15 seconds. So an idle stream isn’t cut off, as long as the proxy’s timeout is longer than that.</p>
+<p>Pairing links use the address a request came in on. If that’s an internal address, set <code class="docutils literal notranslate"><span class="pre">PUBLIC_URL</span></code> to the one clients should use.</p>
+</section>
+<section id="one-instance">
+<h2>One instance<a class="headerlink" href="#one-instance" title="Link to this heading">¶</a></h2>
+<p>Messages, pairing codes and the event streams all live in the memory of one process.</p>
+<ul class="simple">
+<li><p>Run a single instance.</p></li>
+<li><p>Several behind a load balancer would each see only part of the picture.</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a></p></li>
+<li><p><a class="reference internal" href="../protocol/index.html"><span class="doc">Building a client</span></a></p></li>
+</ul>
+</div>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="configuration.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Configuration</div>
+  </a>
+  <a href="../protocol/index.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Building a client</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Operating a server</a><ul>
+<li><a class="reference internal" href="#it-is-not-an-archive">It is not an archive</a></li>
+<li><a class="reference internal" href="#vendor-connections">Vendor connections</a></li>
+<li><a class="reference internal" href="#behind-a-proxy">Behind a proxy</a></li>
+<li><a class="reference internal" href="#one-instance">One instance</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../protocol/index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

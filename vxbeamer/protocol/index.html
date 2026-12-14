@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Building a client &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Getting a session" href="session.html" />
+    <link rel="prev" title="Operating a server" href="../server/operating.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li aria-current="page">Building a client</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="building-a-client">
+<h1>Building a client<a class="headerlink" href="#building-a-client" title="Link to this heading">¶</a></h1>
+<p>This section describes the protocol a vxbeamer server speaks. It covers:</p>
+<ul class="simple">
+<li><p>how a client signs in</p></li>
+<li><p>how audio goes in</p></li>
+<li><p>how transcripts come out</p></li>
+<li><p>what the server keeps</p></li>
+</ul>
+<p>It’s for anyone writing their own client, or an integration that acts on transcripts. The web app is one such client. It speaks nothing but this protocol.</p>
+<p>Start with <a class="reference internal" href="session.html"><span class="doc">Getting a session</span></a>. For a list of every route, see <a class="reference internal" href="api.html"><span class="doc">Route reference</span></a>.</p>
+<section id="the-three-channels">
+<h2>The three channels<a class="headerlink" href="#the-three-channels" title="Link to this heading">¶</a></h2>
+<p>A client uses three channels. Each one carries traffic in one direction.</p>
+<dl class="simple myst">
+<dt><span class="target" id="index-0"></span>Recording socket (<code class="docutils literal notranslate"><span class="pre">/ws</span></code>)</dt><dd><p>Audio goes <strong>in</strong>. The client streams PCM over a WebSocket. The server never sends anything back on it, except a close frame. See <a class="reference internal" href="recording.html"><span class="doc">Recording socket</span></a>.</p>
+</dd>
+<dt><span class="target" id="index-1"></span>Event stream (<code class="docutils literal notranslate"><span class="pre">/sse</span></code>)</dt><dd><p>State comes <strong>out</strong>. It’s a Server-Sent Events stream. It starts with every current message, then reports each change. Transcripts arrive here, not on the recording socket. See <a class="reference internal" href="events.html"><span class="doc">Event stream</span></a>.</p>
+</dd>
+<dt>REST</dt><dd><p>For reading, deleting and acting on messages. That’s <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/messages</span></code>, <code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/messages/:id</span></code>, swipes and eval winners. See <a class="reference internal" href="messages.html"><span class="doc">Messages</span></a>.</p>
+</dd>
+</dl>
+<p>Why split it this way? Every device signed in as the same person sees the same transcripts at the same time. It doesn’t matter which device recorded them.</p>
+</section>
+<section id="subjects">
+<h2>Subjects<a class="headerlink" href="#subjects" title="Link to this heading">¶</a></h2>
+<p>Everything is scoped to a <span class="target" id="index-2"></span>subject. That’s the <code class="docutils literal notranslate"><span class="pre">sub</span></code> claim inside the access token.</p>
+<ul class="simple">
+<li><p>Other subjects can’t see a subject’s messages, event stream or recordings.</p></li>
+<li><p>Two devices signed in as the same person share one message log.</p>
+<ul>
+<li><p>The same goes for an API key issued for the same <code class="docutils literal notranslate"><span class="pre">sub</span></code>.</p></li>
+<li><p>Both receive every event.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="a-recording-end-to-end">
+<h2>A recording, end to end<a class="headerlink" href="#a-recording-end-to-end" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Every client that wants to see transcripts has <code class="docutils literal notranslate"><span class="pre">/sse</span></code> open.</p>
+<ul class="simple">
+<li><p>Each one got a <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> when it connected.</p></li>
+</ul>
+</li>
+<li><p>The recording client makes up a reference id, say <code class="docutils literal notranslate"><span class="pre">r1</span></code>. It opens <code class="docutils literal notranslate"><span class="pre">/ws?reference_id=r1</span></code>.</p></li>
+<li><p>The server does three things:</p>
+<ul class="simple">
+<li><p>It opens a session with the ASR vendor.</p></li>
+<li><p>It creates a message with <code class="docutils literal notranslate"><span class="pre">status:</span> <span class="pre">&quot;recording&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">referenceId:</span> <span class="pre">&quot;r1&quot;</span></code>.</p></li>
+<li><p>It sends a <code class="docutils literal notranslate"><span class="pre">created</span></code> event to every client.</p></li>
+</ul>
+</li>
+<li><p>The recording client streams PCM binary frames.</p>
+<ul class="simple">
+<li><p>The server forwards them to the vendor.</p></li>
+<li><p>Each partial transcript the vendor returns goes out as an <code class="docutils literal notranslate"><span class="pre">updated</span></code> event.</p></li>
+</ul>
+</li>
+<li><p>The recording client sends <code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;stop&quot;}</span></code>.</p></li>
+<li><p>The vendor sends the final transcript. It goes out as an <code class="docutils literal notranslate"><span class="pre">updated</span></code> event with <code class="docutils literal notranslate"><span class="pre">final</span></code> set.</p></li>
+<li><p>When the vendor says it’s finished, the server:</p>
+<ul class="simple">
+<li><p>marks the message <code class="docutils literal notranslate"><span class="pre">status:</span> <span class="pre">&quot;done&quot;</span></code></p></li>
+<li><p>sends one more <code class="docutils literal notranslate"><span class="pre">updated</span></code> event</p></li>
+<li><p>calls the <a class="reference internal" href="webhook.html"><span class="doc">Webhook</span></a></p></li>
+<li><p>closes the recording socket with code <code class="docutils literal notranslate"><span class="pre">1000</span></code></p></li>
+</ul>
+</li>
+</ol>
+<p>The recording client is usually subscribed to the event stream too. So it sees its own <code class="docutils literal notranslate"><span class="pre">created</span></code> and <code class="docutils literal notranslate"><span class="pre">updated</span></code> events.</p>
+<ul class="simple">
+<li><p>It finds its message among them by the <code class="docutils literal notranslate"><span class="pre">reference_id</span></code> it chose when it opened the socket.</p></li>
+<li><p>The server assigns the message <code class="docutils literal notranslate"><span class="pre">id</span></code>. The client only learns it from the event stream.</p></li>
+</ul>
+</section>
+<section id="protocol-retention">
+<span id="what-the-server-keeps"></span><h2>What the server keeps<a class="headerlink" href="#protocol-retention" title="Link to this heading">¶</a></h2>
+<p>The server is not an archive:</p>
+<ul class="simple">
+<li><p>Messages live <strong>in memory</strong>. A restart loses them all.</p></li>
+<li><p>A message is dropped <strong>24 hours after it last changed</strong>.</p>
+<ul>
+<li><p>From then on, a snapshot, a <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/messages</span></code> or a <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/messages/:id</span></code> leaves it out.</p></li>
+<li><p>No <code class="docutils literal notranslate"><span class="pre">deleted</span></code> event is sent.</p></li>
+</ul>
+</li>
+<li><p><strong>Audio is never stored.</strong> The server passes it to the ASR vendor and forgets it.</p></li>
+</ul>
+<p>Want to keep transcripts or audio for longer? Your client has to keep them itself. That’s why the web app stores recordings and their transcripts on the device.</p>
+<p>An expired message simply stops appearing. So a client can’t tell these two apart:</p>
+<ul class="simple">
+<li><p>“deleted on another device while I was offline”</p></li>
+<li><p>“expired”</p></li>
+</ul>
+<p>Only a <code class="docutils literal notranslate"><span class="pre">deleted</span></code> event, received while connected, means a person deleted it.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="session.html"><span class="doc">Getting a session</span></a></p></li>
+<li><p><a class="reference internal" href="recording.html"><span class="doc">Recording socket</span></a></p></li>
+<li><p><a class="reference internal" href="events.html"><span class="doc">Event stream</span></a></p></li>
+<li><p><a class="reference internal" href="messages.html"><span class="doc">Messages</span></a></p></li>
+<li><p><a class="reference internal" href="evaluation.html"><span class="doc">Eval socket</span></a></p></li>
+<li><p><a class="reference internal" href="webhook.html"><span class="doc">Webhook</span></a></p></li>
+<li><p><a class="reference internal" href="api.html"><span class="doc">Route reference</span></a></p></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="../server/operating.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Operating a server</div>
+  </a>
+  <a href="session.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Getting a session</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Building a client</a><ul>
+<li><a class="reference internal" href="#the-three-channels">The three channels</a></li>
+<li><a class="reference internal" href="#subjects">Subjects</a></li>
+<li><a class="reference internal" href="#a-recording-end-to-end">A recording, end to end</a></li>
+<li><a class="reference internal" href="#protocol-retention">What the server keeps</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Building a client</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-three-channels">The three channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#subjects">Subjects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-recording-end-to-end">A recording, end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#protocol-retention">What the server keeps</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

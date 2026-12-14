@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Using vxasr from code &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Decisions" href="../adr/index.html" />
+    <link rel="prev" title="vxasr" href="index.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li><a href="index.html">vxasr</a></li>
+    <li aria-current="page">Using vxasr from code</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="using-vxasr-from-code">
+<h1>Using vxasr from code<a class="headerlink" href="#using-vxasr-from-code" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">vxasr</span></code> is published on npm. So another project can use the same speech-recognition clients the vxbeamer backend uses. You don’t need to run the backend.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>npm<span class="w"> </span>install<span class="w"> </span>vxasr
+</pre></div>
+</div>
+<p>It runs on Node.js, and it’s an ES module.</p>
+<section id="transcribe-a-file">
+<h2>Transcribe a file<a class="headerlink" href="#transcribe-a-file" title="Link to this heading">¶</a></h2>
+<p>Here’s the flow:</p>
+<ol class="arabic simple">
+<li><p>Pick a <a class="reference internal" href="../models/configurations.html"><span class="doc">model configuration</span></a> by id.</p></li>
+<li><p>Resolve it against an environment that holds its credentials.</p></li>
+<li><p>Stream PCM into the session it creates.</p></li>
+</ol>
+<div class="highlight-ts notranslate"><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">readFileSync</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:fs"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createDefaultConfigurationCatalogue</span><span class="p">,</span><span class="w"> </span><span class="nx">readPcm</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"vxasr"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">catalogue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">createDefaultConfigurationCatalogue</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">resolution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">catalogue</span><span class="p">.</span><span class="nx">resolve</span><span class="p">(</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">,</span><span class="w"> </span><span class="s2">"qwen/qwen3-asr-flash-realtime-2026-02-10"</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">resolution</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="nx">resolution</span><span class="p">.</span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
+
+<span class="c1">// A WAV file or headerless PCM, already 16 kHz, 16-bit, mono.</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">audio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">readPcm</span><span class="p">(</span><span class="nx">readFileSync</span><span class="p">(</span><span class="s2">"speech.wav"</span><span class="p">));</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">transcript</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">((</span><span class="nx">resolve</span><span class="p">,</span><span class="w"> </span><span class="nx">reject</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">resolution</span><span class="p">.</span><span class="nx">provider</span><span class="p">.</span><span class="nx">createSession</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">onPartial</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">partial</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="sb">`… </span><span class="si">${</span><span class="nx">partial</span><span class="si">}</span><span class="sb">`</span><span class="p">),</span>
+<span class="w">    </span><span class="nx">onFinal</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="kr">final</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">final</span><span class="p">;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">onUsage</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">records</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="nx">records</span><span class="p">),</span>
+<span class="w">    </span><span class="nx">onEnd</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">resolve</span><span class="p">(</span><span class="nx">text</span><span class="p">),</span>
+<span class="w">    </span><span class="nx">onError</span><span class="o">:</span><span class="w"> </span><span class="kt">reject</span><span class="p">,</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="w">  </span><span class="ow">void</span><span class="w"> </span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 100 ms of audio every 100 ms: realtime, as a microphone would.</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">offset</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">audio</span><span class="p">.</span><span class="nx">pcm</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span><span class="w"> </span><span class="nx">offset</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mf">3200</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">session</span><span class="p">.</span><span class="nx">sendAudio</span><span class="p">(</span><span class="nx">audio</span><span class="p">.</span><span class="nx">pcm</span><span class="p">.</span><span class="nx">subarray</span><span class="p">(</span><span class="nx">offset</span><span class="p">,</span><span class="w"> </span><span class="nx">offset</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">3200</span><span class="p">));</span>
+<span class="w">      </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">r</span><span class="p">,</span><span class="w"> </span><span class="mf">100</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nx">session</span><span class="p">.</span><span class="nx">finish</span><span class="p">();</span>
+<span class="w">  </span><span class="p">})();</span>
+<span class="p">});</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">transcript</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">resolve()</span></code> never throws. When it fails, <code class="docutils literal notranslate"><span class="pre">error.code</span></code> tells you why:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">unknown_configuration</span></code>: the catalogue doesn’t have that id.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">not_configured</span></code>: the environment lacks a credential.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">error.missing</span></code> then lists the variables to set.</p></li>
+</ul>
+</li>
+</ul>
+<p>The <a class="reference internal" href="../models/configurations.html"><span class="doc">configurations page</span></a> lists every id and what it needs.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mock/mock</span></code> needs nothing. That’s handy in tests.</p></li>
+</ul>
+</section>
+<section id="sessions">
+<h2>Sessions<a class="headerlink" href="#sessions" title="Link to this heading">¶</a></h2>
+<p>A provider’s <code class="docutils literal notranslate"><span class="pre">createSession(options)</span></code> returns a session. It has three methods:</p>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">sendAudio(chunk)</span></code></dt><dd><p>Feed it a <code class="docutils literal notranslate"><span class="pre">Buffer</span></code> of PCM: 16 kHz, 16-bit signed little-endian, mono.
+Send it at roughly the pace it was recorded. See below.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">finish()</span></code></dt><dd><p>No more audio is coming. The vendor finalises.
+Then <code class="docutils literal notranslate"><span class="pre">onEnd</span></code> (or <code class="docutils literal notranslate"><span class="pre">onError</span></code>) follows.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">close()</span></code></dt><dd><p>Hang up at once, without waiting for a transcript. Use it to abandon a session.
+No callbacks fire after it.</p>
+</dd>
+</dl>
+<p>Why pace the audio?</p>
+<ul class="simple">
+<li><p>These are realtime vendors.</p></li>
+<li><p>Sending audio faster than realtime isn’t a free speed-up.</p>
+<ul>
+<li><p>Some vendors return a different transcript.</p></li>
+<li><p>Some hang.</p></li>
+</ul>
+</li>
+<li><p>Billing is per second of audio. So pacing costs nothing.</p></li>
+<li><p>A configuration whose <code class="docutils literal notranslate"><span class="pre">supportsFastDump</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code> is known to accept faster input.</p>
+<ul>
+<li><p>You can see this in <code class="docutils literal notranslate"><span class="pre">catalogue.list()</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+<p>Why close an abandoned session?</p>
+<ul class="simple">
+<li><p>Vendors cap how many connections an account can hold.</p></li>
+<li><p>So close it, rather than leave it open.</p></li>
+</ul>
+<p>The callbacks:</p>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">onPartial(text)</span></code></dt><dd><p>The transcript so far. Each call replaces the last.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">onFinal(text)</span></code></dt><dd><p>Finished text. Keep the latest one.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">onUsage(records)</span></code></dt><dd><p>What was billed, as <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">sku,</span> <span class="pre">unitPrice,</span> <span class="pre">quantity</span> <span class="pre">}</span></code> records.
+A configuration with post-processing reports its vendor’s usage and its post-processor’s separately. So add them up.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">onEnd()</span></code>, <code class="docutils literal notranslate"><span class="pre">onError(error)</span></code></dt><dd><p>The session finished, or failed.</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">createSession</span></code> also takes an optional <code class="docutils literal notranslate"><span class="pre">clientId</span></code>.</p>
+<ul class="simple">
+<li><p>Some providers can keep their vendor connection open between sessions. Currently, that’s <code class="docutils literal notranslate"><span class="pre">qwen-omni</span></code>.</p></li>
+<li><p>Such a provider reuses the connection for the next session with the same <code class="docutils literal notranslate"><span class="pre">clientId</span></code>.</p></li>
+<li><p>Make the id unique to the caller.</p></li>
+</ul>
+</section>
+<section id="other-exports">
+<h2>Other exports<a class="headerlink" href="#other-exports" title="Link to this heading">¶</a></h2>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">createDefaultConfigurationCatalogue().list()</span></code></dt><dd><p>Every configuration, with its <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">providerId</span></code>, <code class="docutils literal notranslate"><span class="pre">model</span></code>, <code class="docutils literal notranslate"><span class="pre">postProcessing</span></code> and <code class="docutils literal notranslate"><span class="pre">supportsFastDump</span></code>.
+Each also has <code class="docutils literal notranslate"><span class="pre">isConfigured(env)</span></code> and <code class="docutils literal notranslate"><span class="pre">missingConfig(env)</span></code>. They check credentials without connecting.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">readPcm(buffer)</span></code>, <code class="docutils literal notranslate"><span class="pre">writeWav(pcm)</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">readPcm</span></code> reads a WAV or raw PCM file, as <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">pcm,</span> <span class="pre">seconds,</span> <span class="pre">source</span> <span class="pre">}</span></code>. <code class="docutils literal notranslate"><span class="pre">writeWav</span></code> wraps PCM in a WAV header.
+Both are also available as <code class="docutils literal notranslate"><span class="pre">vxasr/audio</span></code>. It has no vendor dependencies. That suits code that only handles audio, such as a browser.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SAMPLE_RATE</span></code>, <code class="docutils literal notranslate"><span class="pre">BITS_PER_SAMPLE</span></code>, <code class="docutils literal notranslate"><span class="pre">CHANNELS</span></code>, <code class="docutils literal notranslate"><span class="pre">BYTES_PER_SECOND</span></code></dt><dd><p>The audio format, as constants.</p>
+</dd>
+</dl>
+<p>More is exported too, for code that needs a provider the default catalogue doesn’t offer:</p>
+<ul class="simple">
+<li><p>the individual providers: <code class="docutils literal notranslate"><span class="pre">createQwenProvider</span></code>, <code class="docutils literal notranslate"><span class="pre">createOpenAIProvider</span></code> and the rest</p></li>
+<li><p>the registry and catalogue builders: <code class="docutils literal notranslate"><span class="pre">createProviderRegistry</span></code>, <code class="docutils literal notranslate"><span class="pre">createConfigurationCatalogue</span></code>, <code class="docutils literal notranslate"><span class="pre">defineProvider</span></code>, <code class="docutils literal notranslate"><span class="pre">defineDecorator</span></code></p></li>
+</ul>
+<p>Their options are described by the TypeScript types the package ships.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../models/configurations.html"><span class="doc">Model configurations</span></a></p></li>
+<li><p><a class="reference external" href="https://github.com/dtinth/vxbeamer/tree/main/packages/vxasr">The source</a></p></li>
+</ul>
+</div>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="index.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">vxasr</div>
+  </a>
+  <a href="../adr/index.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Decisions</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Using vxasr from code</a><ul>
+<li><a class="reference internal" href="#transcribe-a-file">Transcribe a file</a></li>
+<li><a class="reference internal" href="#sessions">Sessions</a></li>
+<li><a class="reference internal" href="#other-exports">Other exports</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../protocol/index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>

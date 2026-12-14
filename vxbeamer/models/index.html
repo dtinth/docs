@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Models &#8212; vxbeamer 0.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <script src="../_static/documentation_options.js?v=7026087e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Model configurations" href="configurations.html" />
+    <link rel="prev" title="Route reference" href="../protocol/api.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.0.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.0.0 documentation</a></li>
+    <li aria-current="page">Models</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="models">
+<h1>Models<a class="headerlink" href="#models" title="Link to this heading">¶</a></h1>
+<p>Trying out speech-recognition models is at the heart of vxbeamer.</p>
+<ul class="simple">
+<li><p>Vendors keep releasing new realtime models.</p></li>
+<li><p>They differ a lot on Thai speech mixed with English words.</p></li>
+<li><p>None of them gives the same result every time.</p></li>
+</ul>
+<p>So there’s never a final answer to “which model is best”. This section covers the models vxbeamer can use, and what we’ve learned from testing them.</p>
+<section id="a-configuration-is-what-you-pick">
+<h2>A configuration is what you pick<a class="headerlink" href="#a-configuration-is-what-you-pick" title="Link to this heading">¶</a></h2>
+<p>You don’t pick a model directly. You pick a <strong>model configuration</strong>. It has three parts:</p>
+<ul class="simple">
+<li><p>a vendor, like <code class="docutils literal notranslate"><span class="pre">qwen</span></code> or <code class="docutils literal notranslate"><span class="pre">xai</span></code></p></li>
+<li><p>a model from that vendor</p></li>
+<li><p>any post-processing done on the output (optional)</p></li>
+</ul>
+<p>It’s written as <code class="docutils literal notranslate"><span class="pre">provider/model</span></code>, or <code class="docutils literal notranslate"><span class="pre">provider/model+post</span></code> when there’s post-processing. For example:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">qwen/qwen3-asr-flash-realtime-2026-02-10</span></code> is the model on its own.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">qwen/qwen3-asr-flash-realtime-2026-02-10+groq</span></code> is the same model, with Groq cleaning up the text.</p>
+<ul>
+<li><p>These two are separate configurations.</p></li>
+<li><p>You can compare them against each other, like any other two.</p></li>
+</ul>
+</li>
+</ul>
+<p>Models are pinned to a dated version whenever the vendor offers one.</p>
+<ul class="simple">
+<li><p>That way, a configuration can’t start giving different results on its own.</p></li>
+<li><p>It only changes when we change the code.</p></li>
+</ul>
+<p><a class="reference internal" href="../adr/0001-model-configuration-is-the-unit.html"><span class="doc">A model configuration, not a provider, is the unit of selection</span></a> explains why it works this way.</p>
+</section>
+<section id="from-a-vendor-to-your-phone">
+<h2>From a vendor to your phone<a class="headerlink" href="#from-a-vendor-to-your-phone" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Wired in.</strong> Each vendor becomes a provider in <code class="docutils literal notranslate"><span class="pre">vxasr</span></code>.</p>
+<ul class="simple">
+<li><p>Each model becomes a configuration in its catalogue (<code class="docutils literal notranslate"><span class="pre">packages/vxasr/src/builtin.ts</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Tried.</strong> The <code class="docutils literal notranslate"><span class="pre">vxasr</span></code> CLI runs a configuration on a test recording.</p>
+<ul class="simple">
+<li><p>It sends the audio at real speed, without a server or browser.</p></li>
+<li><p>Every model is tried on the same recording, so the results can be compared.</p></li>
+</ul>
+</li>
+<li><p><strong>Served.</strong> A server offers every configuration it has credentials for.</p>
+<ul class="simple">
+<li><p>One of them is the default. See <a class="reference internal" href="../server/models.html"><span class="doc">Choosing models</span></a>.</p></li>
+</ul>
+</li>
+<li><p><strong>Compared in use.</strong> In the web app, you can replay a recording through other configurations, and pick the best transcript. See <a class="reference internal" href="../use/index.html#usage"><span class="std std-ref">Using vxbeamer</span></a>.</p>
+<ul class="simple">
+<li><p>If the server has a storage bucket, each pick is saved as a vote.</p></li>
+<li><p>You can also choose to save the recording with it.</p></li>
+<li><p>Over many recordings, the votes show which models do better.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="in-this-section">
+<h2>In this section<a class="headerlink" href="#in-this-section" title="Link to this heading">¶</a></h2>
+<dl class="simple myst">
+<dt><a class="reference internal" href="configurations.html"><span class="doc">Model configurations</span></a></dt><dd><p>Every configuration, the credentials it needs, and how they compare.</p>
+</dd>
+</dl>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="../protocol/api.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Route reference</div>
+  </a>
+  <a href="configurations.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Model configurations</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Models</a><ul>
+<li><a class="reference internal" href="#a-configuration-is-what-you-pick">A configuration is what you pick</a></li>
+<li><a class="reference internal" href="#from-a-vendor-to-your-phone">From a vendor to your phone</a></li>
+<li><a class="reference internal" href="#in-this-section">In this section</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Build a client</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../protocol/index.html">Building a client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#a-configuration-is-what-you-pick">A configuration is what you pick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#from-a-vendor-to-your-phone">From a vendor to your phone</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#in-this-section">In this section</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>
