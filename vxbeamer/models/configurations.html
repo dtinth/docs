@@ -146,10 +146,13 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gemini/gemini-3.5-transcribe-live</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">GEMINI_API_KEY</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ai-gateway/microsoft/mai-transcribe-2-streaming</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gemini/gemini-transcribe-live-1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GEMINI_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ai-gateway/microsoft/mai-transcribe-2-streaming</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">AI_GATEWAY_API_KEY</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mock/mock</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mock/mock</span></code></p></td>
 <td><p>nothing</p></td>
 </tr>
 </tbody>
@@ -305,6 +308,12 @@
 <p>One caveat, from tests on clips joined from separate recordings:</p>
 <ul class="simple">
 <li><p>Push-to-talk with smart transcription sometimes dropped a later sentence.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">gemini/gemini-transcribe-live-1</span></code> is the newer Live model, released in December 2026.</p>
+<ul class="simple">
+<li><p>Google calls it a drop-in upgrade, on the same Live API. So it runs the same way as 3.5.</p></li>
+<li><p>It costs about $0.38 per hour of audio, against $0.54 for 3.5.</p></li>
+<li><p>It hasn’t been tried live yet. Both are offered, so they can be compared.</p></li>
 </ul>
 </section>
 <section id="vercel-ai-gateway">
