@@ -180,6 +180,10 @@ Both are also available as <code class="docutils literal notranslate"><span clas
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">SAMPLE_RATE</span></code>, <code class="docutils literal notranslate"><span class="pre">BITS_PER_SAMPLE</span></code>, <code class="docutils literal notranslate"><span class="pre">CHANNELS</span></code>, <code class="docutils literal notranslate"><span class="pre">BYTES_PER_SECOND</span></code></dt><dd><p>The audio format, as constants.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">useProxyFromEnv()</span></code></dt><dd><p>Sends <code class="docutils literal notranslate"><span class="pre">fetch</span></code> calls through the proxy in <code class="docutils literal notranslate"><span class="pre">HTTPS_PROXY</span></code>, <code class="docutils literal notranslate"><span class="pre">HTTP_PROXY</span></code> or <code class="docutils literal notranslate"><span class="pre">ALL_PROXY</span></code>. Call it once at startup.
+WebSockets don’t need it. They read the same variables on every connect.
+SOCKS proxies work too. The <a class="reference internal" href="../server/configuration.html"><span class="doc">server’s proxy notes</span></a> have the details.</p>
+</dd>
 </dl>
 <p>More is exported too, for code that needs a provider the default catalogue doesn’t offer:</p>
 <ul class="simple">

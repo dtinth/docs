@@ -192,6 +192,45 @@
 </tr>
 </tbody>
 </table>
+<section id="outbound-proxy">
+<h2>Outbound proxy<a class="headerlink" href="#outbound-proxy" title="Link to this heading">¶</a></h2>
+<p>The server can reach the vendors through a proxy.</p>
+<ul class="simple">
+<li><p>Set the usual variables:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">HTTPS_PROXY</span></code> covers the vendors. They’re all on <code class="docutils literal notranslate"><span class="pre">https://</span></code> or <code class="docutils literal notranslate"><span class="pre">wss://</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HTTP_PROXY</span></code> covers plain <code class="docutils literal notranslate"><span class="pre">http://</span></code> and <code class="docutils literal notranslate"><span class="pre">ws://</span></code> addresses.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ALL_PROXY</span></code> fills in for whichever of those two isn’t set.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NO_PROXY</span></code> lists hosts to reach directly, e.g. <code class="docutils literal notranslate"><span class="pre">localhost,.internal</span></code>.</p></li>
+</ul>
+</li>
+<li><p>The proxy can be:</p>
+<ul>
+<li><p>an HTTP proxy, like <code class="docutils literal notranslate"><span class="pre">http://proxy.example:3128</span></code></p></li>
+<li><p>a SOCKS proxy, like <code class="docutils literal notranslate"><span class="pre">socks5://127.0.0.1:1080</span></code></p>
+<ul>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">socks5h://</span></code>, the proxy looks up host names.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Everything outbound goes through it:</p>
+<ul>
+<li><p>the vendors’ WebSockets and HTTP calls</p></li>
+<li><p>Groq post-processing</p></li>
+<li><p>OIDC discovery</p></li>
+<li><p>the webhook (list its host in <code class="docutils literal notranslate"><span class="pre">NO_PROXY</span></code> if it’s on your network)</p></li>
+</ul>
+</li>
+<li><p>The server logs the proxy at startup, with any password hidden.</p></li>
+<li><p>It needs Node 26, which the Docker image has.</p>
+<ul>
+<li><p>On older Node, WebSockets still use the proxy. Plain HTTP calls only do with <code class="docutils literal notranslate"><span class="pre">NODE_USE_ENV_PROXY=1</span></code>.</p></li>
+<li><p>Node calls its SOCKS support for HTTP calls experimental, so it prints a warning once.</p></li>
+</ul>
+</li>
+</ul>
+</section>
 <section id="eval-storage">
 <h2>Eval storage<a class="headerlink" href="#eval-storage" title="Link to this heading">¶</a></h2>
 <p>This is where eval <strong>votes</strong> and <strong>eval-sets</strong> are saved.</p>
@@ -290,6 +329,7 @@
     <div class="thdocs-page-toc-title">On this page</div>
     <ul>
 <li><a class="reference internal" href="#">Configuration</a><ul>
+<li><a class="reference internal" href="#outbound-proxy">Outbound proxy</a></li>
 <li><a class="reference internal" href="#eval-storage">Eval storage</a></li>
 </ul>
 </li>
