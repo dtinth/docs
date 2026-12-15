@@ -87,9 +87,7 @@
 <p>This is the first event on every connection. It holds every message the server has for the subject right now, oldest first.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"snapshot"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"messages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="cm">/* message objects */</span>
-<span class="w">  </span><span class="p">]</span>
+<span class="w">  </span><span class="nt">"messages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="cm">/* message objects */</span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -99,9 +97,7 @@
 <p>A recording socket opened, and its message was created. The message has <code class="docutils literal notranslate"><span class="pre">status:</span> <span class="pre">&quot;recording&quot;</span></code>.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"created"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="cm">/* message object */</span>
-<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">/* message object */</span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -117,9 +113,7 @@
 <p>The event carries the <strong>whole message</strong> as it is now. So replace the client’s copy. Don’t merge fields into it.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"updated"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="cm">/* message object */</span>
-<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">/* message object */</span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -141,9 +135,7 @@
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"swiped"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"eventId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="cm">/* message object */</span>
-<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">/* message object */</span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
