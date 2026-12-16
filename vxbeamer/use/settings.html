@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Web app settings &#8212; vxbeamer 0.7.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9941e973" />
+    <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Running a server" href="../server/index.html" />
+    <link rel="prev" title="Using vxbeamer" href="index.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="../_static/toctree.js"></script>
+  <script src="../_static/searchtools.js"></script>
+  <script src="../_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="../index.html" class="thdocs-header-logo">
+    vxbeamer 0.7.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="../index.html">vxbeamer 0.7.0 documentation</a></li>
+    <li><a href="index.html">Using vxbeamer</a></li>
+    <li aria-current="page">Web app settings</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="web-app-settings">
+<h1>Web app settings<a class="headerlink" href="#web-app-settings" title="Link to this heading">¶</a></h1>
+<p>Open <strong>Settings</strong> (⚙️) in the web app to change these.</p>
+<ul class="simple">
+<li><p>Each setting is saved in this browser only.</p>
+<ul>
+<li><p>Your other devices keep their own settings.</p></li>
+</ul>
+</li>
+</ul>
+<section id="wake-lock">
+<h2>Wake Lock<a class="headerlink" href="#wake-lock" title="Link to this heading">¶</a></h2>
+<p>Keeps the screen on, so the phone doesn’t go to sleep.</p>
+<dl class="simple myst">
+<dt>Off</dt><dd><p>The screen sleeps as usual. This is the default.</p>
+</dd>
+<dt>On while recording</dt><dd><p>The screen stays on until you stop recording.</p>
+</dd>
+<dt>Always on</dt><dd><p>The screen stays on while the web app is open.</p>
+</dd>
+</dl>
+<p>The label next to the setting shows whether the lock is <strong>Active</strong> now.</p>
+<ul class="simple">
+<li><p>Some browsers don’t support it.</p></li>
+<li><p>The browser releases the lock when you switch to another app.</p>
+<ul>
+<li><p><strong>On while recording</strong> takes it again the next time you record.</p></li>
+<li><p><strong>Always on</strong> doesn’t take it back by itself. Tap <strong>Refresh app</strong> to get it again.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="audio-processing">
+<h2>Audio Processing<a class="headerlink" href="#audio-processing" title="Link to this heading">¶</a></h2>
+<p>Lets the browser clean up the microphone input before it’s sent.</p>
+<dl class="simple myst">
+<dt>On</dt><dd><p>The browser uses noise suppression, echo cancellation and automatic gain control. This is the default.</p>
+</dd>
+<dt>Off</dt><dd><p>The server gets the raw microphone input.</p>
+</dd>
+</dl>
+<p>Try <strong>Off</strong> if quiet words get cut, or if the browser changes your voice too much.</p>
+</section>
+<section id="auto-copy">
+<h2>Auto copy<a class="headerlink" href="#auto-copy" title="Link to this heading">¶</a></h2>
+<p>Copies each transcript to the clipboard when it finishes.</p>
+<dl class="simple myst">
+<dt>Off</dt><dd><p>Nothing is copied unless you tap a transcript. This is the default.</p>
+</dd>
+<dt>Copy my transcripts when they finish</dt><dd><p>Each finished transcript is copied.</p>
+</dd>
+</dl>
+<p>It only copies recordings made on this device.</p>
+<ul class="simple">
+<li><p>Transcripts from your other devices show up in the list too.</p></li>
+<li><p>They’re never copied by themselves.</p></li>
+</ul>
+<p>Holding Space always copies when you let go, whatever this is set to.</p>
+</section>
+<section id="transcript-history">
+<h2>Transcript history<a class="headerlink" href="#transcript-history" title="Link to this heading">¶</a></h2>
+<p>How many transcripts the list shows.</p>
+<dl class="simple myst">
+<dt>Show all</dt><dd><p>Every transcript. This is the default.</p>
+</dd>
+<dt>Latest 10 only</dt><dd><p>Only the 10 newest.</p>
+</dd>
+</dl>
+<p>It only changes what’s on the screen. Nothing is deleted.</p>
+</section>
+<section id="recording-button">
+<h2>Recording button<a class="headerlink" href="#recording-button" title="Link to this heading">¶</a></h2>
+<p>The size of the record button.</p>
+<dl class="simple myst">
+<dt>Default</dt><dd><p>The large button.</p>
+</dd>
+<dt>Small</dt><dd><p>A smaller button, so more of the list fits on the screen.</p>
+</dd>
+<dt>Hidden</dt><dd><p>No button. Use this when the web app is only there to show transcripts, for example on a second screen.</p>
+</dd>
+</dl>
+<p>With the button hidden, the rest still works:</p>
+<ul class="simple">
+<li><p>Keyboard shortcuts. See <a class="reference internal" href="index.html#usage-recording"><span class="std std-ref">recording</span></a>.</p></li>
+<li><p>The wake lock.</p></li>
+</ul>
+</section>
+<section id="signed-in">
+<h2>Signed in<a class="headerlink" href="#signed-in" title="Link to this heading">¶</a></h2>
+<p>When the web app is paired, this shows:</p>
+<ul class="simple">
+<li><p>your name</p></li>
+<li><p>the server’s address</p></li>
+<li><p>your user id. Tap it to copy it.</p></li>
+</ul>
+<p><strong>Sign out</strong> forgets the pairing on this device. To use the server again, get a new pairing link. See <a class="reference internal" href="index.html#usage-access"><span class="std std-ref">getting access</span></a>.</p>
+<p>When the web app isn’t paired, this part shows <strong>Pair with a link</strong> instead.</p>
+<ul class="simple">
+<li><p>If you were paired before, it also shows <strong>Get a new pairing link from</strong> your last server.</p>
+<ul>
+<li><p>It opens that server’s pairing page. See <a class="reference internal" href="index.html#usage-access"><span class="std std-ref">getting access</span></a>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="refresh-app">
+<h2>Refresh app<a class="headerlink" href="#refresh-app" title="Link to this heading">¶</a></h2>
+<p>Reloads the web app. Use it to pick up a new version of the web app.</p>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="index.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">Using vxbeamer</div>
+  </a>
+  <a href="../server/index.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Running a server</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">Web app settings</a><ul>
+<li><a class="reference internal" href="#wake-lock">Wake Lock</a></li>
+<li><a class="reference internal" href="#audio-processing">Audio Processing</a></li>
+<li><a class="reference internal" href="#auto-copy">Auto copy</a></li>
+<li><a class="reference internal" href="#transcript-history">Transcript history</a></li>
+<li><a class="reference internal" href="#recording-button">Recording button</a></li>
+<li><a class="reference internal" href="#signed-in">Signed in</a></li>
+<li><a class="reference internal" href="#refresh-app">Refresh app</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="index" aria-selected="false">Index</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Using vxbeamer</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#usage-access">Getting access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#usage-recording">Recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#your-recordings-stay-on-the-device">Your recordings stay on the device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#comparing-models">Comparing models</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#more">More</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Integrate</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../integrate/index.html">Integrating with vxbeamer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../vxasr/index.html">vxasr</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
+</ul>
+</div>
+    </thdocs-tree>
+    <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="index" role="tabpanel" hidden>
+    <div class="thdocs-index-content"></div>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>
