@@ -12,6 +12,7 @@
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/thdocs.js?v=4786390b"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Using vxasr from code" href="library.html" />
@@ -54,6 +55,8 @@
 <h1>vxasr<a class="headerlink" href="#vxasr" title="Link to this heading">¶</a></h1>
 <p>ASR client for <a class="reference external" href="https://github.com/dtinth/vxbeamer">vxbeamer</a>, a self-hosted personal speech transcriber.</p>
 <p>Wraps several speech-recognition vendors behind one streaming interface, so they can be swapped and compared without the calling code knowing which is which.</p>
+<div class="toctree-wrapper compound">
+</div>
 <section id="concepts">
 <h2>Concepts<a class="headerlink" href="#concepts" title="Link to this heading">¶</a></h2>
 <p><strong><code class="docutils literal notranslate"><span class="pre">ASRProvider</span></code></strong> — a vendor+model behind a streaming session: <code class="docutils literal notranslate"><span class="pre">createSession(callbacks)</span></code> returns something you feed <code class="docutils literal notranslate"><span class="pre">sendAudio(chunk)</span></code> and then <code class="docutils literal notranslate"><span class="pre">finish()</span></code>. Callbacks report <code class="docutils literal notranslate"><span class="pre">onPartial</span></code> / <code class="docutils literal notranslate"><span class="pre">onFinal</span></code> / <code class="docutils literal notranslate"><span class="pre">onUsage</span></code> / <code class="docutils literal notranslate"><span class="pre">onEnd</span></code> / <code class="docutils literal notranslate"><span class="pre">onError</span></code>.</p>
@@ -105,8 +108,6 @@ vp<span class="w"> </span>pack<span class="w">       </span><span class="c1"># b
 </pre></div>
 </div>
 <p>Unit tests use the <code class="docutils literal notranslate"><span class="pre">mock</span></code> provider and never make network calls, so they need no credentials and cost nothing.</p>
-<div class="toctree-wrapper compound">
-</div>
 </section>
 </section>
 
@@ -151,36 +152,7 @@ vp<span class="w"> </span>pack<span class="w">       </span><span class="c1"># b
   <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
     <thdocs-tree id="toctree-root">
       
-      <div class="thdocs-fallback-tree"><p class="caption" role="heading"><span class="caption-text">Use</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../use/index.html">Using vxbeamer</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Run a server</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Running a server</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Integrate</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../integrate/index.html">Integrating with vxbeamer</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Models</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Library</span></p>
-<ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">vxasr</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#concepts">Concepts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#the-vxasr-cli">The <code class="docutils literal notranslate"><span class="pre">vxasr</span></code> CLI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#development">Development</a></li>
-</ul>
-</li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Decisions</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../adr/index.html">Decisions</a></li>
-</ul>
-</div>
+      <div class="thdocs-fallback-tree"></div>
     </thdocs-tree>
     <a href="../_static/vxbeamer.pdf" class="thdocs-pdf-link">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>About vxbeamer &#8212; vxbeamer 0.7.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3e69a11e" />
+    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=9941e973" />
+    <script src="_static/documentation_options.js?v=fe7df9b0"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/thdocs.js?v=4786390b"></script>
+    <link rel="author" title="About these documents" href="#" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Using vxbeamer" href="use/index.html" />
+    <link rel="prev" title="vxbeamer" href="index.html" /> 
+  <meta name="generator" content="thdocs">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css">
+  <script src="_static/toctree.js"></script>
+  <script src="_static/searchtools.js"></script>
+  <script src="_static/language_data.js"></script>
+  </head><body>
+<header class="thdocs-header">
+  <button type="button" class="thdocs-header-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  </button>
+  <a href="index.html" class="thdocs-header-logo">
+    vxbeamer 0.7.0 documentation
+  </a>
+</header>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+<nav class="thdocs-breadcrumbs" aria-label="Breadcrumbs">
+  <ul>
+    <li><a href="index.html">vxbeamer 0.7.0 documentation</a></li>
+    <li aria-current="page">About vxbeamer</li>
+  </ul>
+</nav>
+<main class="prose">
+<section id="about-vxbeamer">
+<h1>About vxbeamer<a class="headerlink" href="#about-vxbeamer" title="Link to this heading">¶</a></h1>
+<section id="why-vxbeamer">
+<h2>Why vxbeamer<a class="headerlink" href="#why-vxbeamer" title="Link to this heading">¶</a></h2>
+<p>For most of my transcription needs, I use <a class="reference external" href="https://ai.google.dev/gemini-api/docs/audio">Google Gemini</a> (through the <a class="reference external" href="https://dt.in.th/Lsnr">&#64;lsnr</a> LINE bot) as it provides the highest accuracy. However, it comes with high latency, which makes it somewhat frustrating to use for voice typing scenarios. <em>(It has very high throughput though, e.g., 15 minutes of audio content can be transcribed in less than 20 seconds.)</em></p>
+<p>vxbeamer uses a different workflow: It uses <a class="reference external" href="https://qwen.ai/blog?id=qwen3.5-omni">Qwen3.5 Omni</a> <a class="reference external" href="https://www.alibabacloud.com/help/en/model-studio/realtime">Realtime</a> (via <a class="reference external" href="https://modelstudio.alibabacloud.com/">Alibaba Cloud Model Studio</a>) to transcribe speech in real-time. This trades some accuracy for significantly faster feedback.</p>
+<p>The frontend is a PWA that can be added to the home screen. Tap the record button to transcribe, swipe right to broadcast a transcription as an event (for custom integrations), and swipe left to delete it.</p>
+<p>This project is primarily for personal use and is not designed to be particularly flexible. That said, it is documented here.</p>
+</section>
+<section id="how-it-fits-together">
+<h2>How it fits together<a class="headerlink" href="#how-it-fits-together" title="Link to this heading">¶</a></h2>
+<img alt="vxbeamer architecture diagram including desktop app" src="_images/architecture.png" />
+<p>vxbeamer has four parts:</p>
+<ul class="simple">
+<li><p><strong>The server</strong> (<code class="docutils literal notranslate"><span class="pre">apps/backend</span></code>) does the transcribing.</p>
+<ul>
+<li><p>You host it yourself. There’s no public instance.</p></li>
+</ul>
+</li>
+<li><p><strong>The web app</strong> (<code class="docutils literal notranslate"><span class="pre">apps/website</span></code>) records your voice and shows the transcripts.</p>
+<ul>
+<li><p>There’s one hosted copy, at <a class="reference external" href="https://vxbeamer.vercel.app">vxbeamer.vercel.app</a>.</p></li>
+<li><p>It connects to whichever server you pair it with.</p></li>
+</ul>
+</li>
+<li><p><strong>The models</strong> are speech-recognition models from several vendors.</p>
+<ul>
+<li><p>We try them against each other.</p></li>
+<li><p>A server can offer several of them.</p></li>
+<li><p>The web app can compare them on the same recording.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">vxasr</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">packages/vxasr</span></code>) is the library inside the server that talks to the vendors.</p>
+<ul>
+<li><p>It’s published on npm, so you can use it in other projects.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+
+</main>
+<nav class="thdocs-prev-next" aria-label="Pagination">
+  <a href="index.html" class="thdocs-prev">
+    <div class="thdocs-prev-next-label">Previous</div>
+    <div class="thdocs-prev-next-title">vxbeamer</div>
+  </a>
+  <a href="use/index.html" class="thdocs-next">
+    <div class="thdocs-prev-next-label">Next</div>
+    <div class="thdocs-prev-next-title">Using vxbeamer</div>
+  </a>
+</nav>
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+  <aside class="thdocs-page-toc">
+    <div class="thdocs-page-toc-title">On this page</div>
+    <ul>
+<li><a class="reference internal" href="#">About vxbeamer</a><ul>
+<li><a class="reference internal" href="#why-vxbeamer">Why vxbeamer</a></li>
+<li><a class="reference internal" href="#how-it-fits-together">How it fits together</a></li>
+</ul>
+</li>
+</ul>
+
+  </aside>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper"><div class="thdocs-sidebar">
+  <nav class="thdocs-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="contents" aria-selected="true">Contents</button>
+    <button type="button" role="tab" data-tab="index" aria-selected="false">Index</button>
+    <button type="button" role="tab" data-tab="search" aria-selected="false">Search</button>
+  </nav>
+  <div class="thdocs-tab-panel" data-panel="contents" role="tabpanel">
+    <thdocs-tree id="toctree-root">
+      
+      <div class="thdocs-fallback-tree"></div>
+    </thdocs-tree>
+    <a href="_static/vxbeamer.pdf" class="thdocs-pdf-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+      Download PDF
+    </a>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="index" role="tabpanel" hidden>
+    <div class="thdocs-index-content"></div>
+  </div>
+  <div class="thdocs-tab-panel" data-panel="search" role="tabpanel" hidden>
+    <div class="thdocs-search">
+      <input type="text" id="thdocs-search-input" class="thdocs-search__input" placeholder="Search..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="search-results" class="thdocs-search__results"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+  <div class="thdocs-footer">
+    
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2026, Thai Pangsakulyanont.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </div>
+  </body>
+</html>
