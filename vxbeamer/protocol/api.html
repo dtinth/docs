@@ -7,7 +7,7 @@
 
     <title>Route reference &#8212; vxbeamer 0.7.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=3e69a11e" />
-    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9253201a" />
+    <link rel="stylesheet" type="text/css" href="../_static/thdocs.css?v=9941e973" />
     <script src="../_static/documentation_options.js?v=fe7df9b0"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -56,7 +56,7 @@
 <p>These are all the routes the server answers.</p>
 <ul class="simple">
 <li><p>The server listens on port 8787 by default. Set <code class="docutils literal notranslate"><span class="pre">PORT</span></code> to change it.</p></li>
-<li><p>Every route needs an access token, except <code class="docutils literal notranslate"><span class="pre">/healthz</span></code>, <code class="docutils literal notranslate"><span class="pre">/auth/*</span></code> and the <code class="docutils literal notranslate"><span class="pre">/pair</span></code> page. See <a class="reference internal" href="session.html"><span class="doc">Getting a session</span></a>.</p></li>
+<li><p>Every route needs an access token, except <code class="docutils literal notranslate"><span class="pre">/</span></code>, <code class="docutils literal notranslate"><span class="pre">/healthz</span></code>, <code class="docutils literal notranslate"><span class="pre">/auth/*</span></code> and the <code class="docutils literal notranslate"><span class="pre">/pair</span></code> page. See <a class="reference internal" href="session.html"><span class="doc">Getting a session</span></a>.</p></li>
 </ul>
 <table class="docutils align-default">
 <thead>
@@ -68,86 +68,91 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td><p>Redirects to <code class="docutils literal notranslate"><span class="pre">/pair</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/healthz</span></code></p></td>
 <td><p>Health check</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/auth/config</span></code></p></td>
 <td><p>OIDC settings the <code class="docutils literal notranslate"><span class="pre">/pair</span></code> page signs in with</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/auth/session</span></code></p></td>
 <td><p>Exchange an OIDC <code class="docutils literal notranslate"><span class="pre">id_token</span></code> for access and refresh tokens</p></td>
 <td><p><a class="reference internal" href="session.html"><span class="doc">Getting a session</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/auth/token</span></code></p></td>
 <td><p>Exchange an API key for an access token (no refresh)</p></td>
 <td><p><a class="reference internal" href="session.html"><span class="doc">Getting a session</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/auth/refresh</span></code></p></td>
 <td><p>Exchange a refresh token for new access and refresh tokens</p></td>
 <td><p><a class="reference internal" href="session.html"><span class="doc">Getting a session</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/auth/pair</span></code></p></td>
 <td><p>Redeem a pairing code for a session (rate-limited)</p></td>
 <td><p><a class="reference internal" href="session.html"><span class="doc">Getting a session</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/pair</span></code></p></td>
 <td><p>The pairing page: signs in with OIDC and shows a pairing link and QR code</p></td>
 <td><p><a class="reference internal" href="../server/sign-in.html"><span class="doc">Sign-in and pairing</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/pair/codes</span></code></p></td>
 <td><p>Mint a one-time pairing code; returns <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">code,</span> <span class="pre">link,</span> <span class="pre">svg,</span> <span class="pre">expires_in</span> <span class="pre">}</span></code></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/sse</span></code></p></td>
 <td><p>Server-Sent Events stream of the subject’s messages</p></td>
 <td><p><a class="reference internal" href="events.html"><span class="doc">Event stream</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/asr/configurations</span></code></p></td>
 <td><p>List the selectable model configurations</p></td>
 <td><p><a class="reference internal" href="evaluation.html"><span class="doc">Eval socket</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/messages</span></code></p></td>
 <td><p>List the subject’s messages</p></td>
 <td><p><a class="reference internal" href="messages.html"><span class="doc">Messages</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/messages/:id</span></code></p></td>
 <td><p>Get a single message</p></td>
 <td><p><a class="reference internal" href="messages.html"><span class="doc">Messages</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/messages/:id</span></code></p></td>
 <td><p>Delete a message</p></td>
 <td><p><a class="reference internal" href="messages.html"><span class="doc">Messages</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/messages/:id/swipe</span></code></p></td>
 <td><p>Send a swipe event to integrations</p></td>
 <td><p><a class="reference internal" href="messages.html"><span class="doc">Messages</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/messages/:id/winner</span></code></p></td>
 <td><p>Replace the answer with an eval winner’s</p></td>
 <td><p><a class="reference internal" href="messages.html"><span class="doc">Messages</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WebSocket</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WebSocket</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/ws</span></code></p></td>
 <td><p>Stream PCM audio for transcription</p></td>
 <td><p><a class="reference internal" href="recording.html"><span class="doc">Recording socket</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WebSocket</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WebSocket</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/asr/eval</span></code></p></td>
 <td><p>Transcribe without storing a message, for comparing configurations</p></td>
 <td><p><a class="reference internal" href="evaluation.html"><span class="doc">Eval socket</span></a></p></td>
