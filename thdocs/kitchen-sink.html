@@ -7,7 +7,7 @@
 
     <title>Kitchen Sink &#8212; thdocs 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=3e69a11e" />
-    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=9253201a" />
+    <link rel="stylesheet" type="text/css" href="_static/thdocs.css?v=9941e973" />
     <script src="_static/documentation_options.js?v=01f34227"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -177,10 +177,65 @@ thdocs<span class="w"> </span>build<span class="w"> </span>--strict
 <p>This is a warning admonition. Use warnings to highlight important cautions or gotchas.</p>
 </div>
 </section>
+<section id="tip">
+<h3>Tip<a class="headerlink" href="#tip" title="Link to this heading">¶</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This is a tip admonition. Use tips for shortcuts and good habits.</p>
+</div>
+</section>
+<section id="see-also">
+<h3>See also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h3>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> lists every setting in <code class="docutils literal notranslate"><span class="pre">thdocs.toml</span></code>.</p>
+</div>
+</section>
+<section id="important">
+<h3>Important<a class="headerlink" href="#important" title="Link to this heading">¶</a></h3>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This is an important admonition. Use it for things readers must not miss.</p>
+</div>
+</section>
+<section id="danger">
+<h3>Danger<a class="headerlink" href="#danger" title="Link to this heading">¶</a></h3>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p>This is a danger admonition. Use it when a step can lose data.</p>
+</div>
+</section>
+<section id="custom-title">
+<h3>Custom title<a class="headerlink" href="#custom-title" title="Link to this heading">¶</a></h3>
+<div class="tip admonition">
+<p class="admonition-title">Pro tip</p>
+<p>The title of this admonition is set by hand.</p>
+</div>
+</section>
+<section id="collapsible">
+<h3>Collapsible<a class="headerlink" href="#collapsible" title="Link to this heading">¶</a></h3>
+<details class="note admonition">
+<summary class="admonition-title">Advanced configuration</summary>
+<p>This admonition is hidden until the reader expands it.</p>
+</details>
+</section>
+</section>
+<section id="definition-lists">
+<h2>Definition Lists<a class="headerlink" href="#definition-lists" title="Link to this heading">¶</a></h2>
+<p>This section demonstrates <span class="target" id="index-13"></span>Definition Lists.</p>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">[site].title</span></code></dt><dd><p>The project title. Used as the page <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> prefix and the site header.</p>
+<p><strong>Required.</strong> The build fails without it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[site].author</span></code></dt><dd><p>The author or organization name, shown in the footer.</p>
+</dd>
+<dt>Plain term</dt><dd><p>A term without code formatting.</p>
+</dd>
+</dl>
 </section>
 <section id="keyboard-input">
 <h2>Keyboard Input<a class="headerlink" href="#keyboard-input" title="Link to this heading">¶</a></h2>
-<p>This section demonstrates <span class="target" id="index-13"></span>Keyboard Input.</p>
+<p>This section demonstrates <span class="target" id="index-14"></span>Keyboard Input.</p>
 <p>To run thdocs, press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> or type:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>thdocs<span class="w"> </span>dev
 </pre></div>
@@ -188,7 +243,7 @@ thdocs<span class="w"> </span>build<span class="w"> </span>--strict
 </section>
 <section id="details-summary">
 <span id="details--summary"></span><h2>Details / Summary<a class="headerlink" href="#details-summary" title="Link to this heading">¶</a></h2>
-<p>This section demonstrates <span class="target" id="index-14"></span>Details / Summary blocks.</p>
+<p>This section demonstrates <span class="target" id="index-15"></span>Details / Summary blocks.</p>
 <details>
 <summary>Click to expand this details block</summary>
 <p>This is hidden content that appears when you click the summary. It’s useful for optional or advanced information that shouldn’t clutter the main page.</p>
@@ -197,7 +252,7 @@ thdocs<span class="w"> </span>build<span class="w"> </span>--strict
 </section>
 <section id="images-and-figures">
 <h2>Images and Figures<a class="headerlink" href="#images-and-figures" title="Link to this heading">¶</a></h2>
-<p>This section demonstrates <span class="target" id="index-15"></span>Images and Figures.</p>
+<p>This section demonstrates <span class="target" id="index-16"></span>Images and Figures.</p>
 <p>An image with a caption using a figure element:</p>
 <div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">figure</span><span class="p">&gt;</span>
   <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100'%3E%3Crect fill='%23454443' width='200' height='100'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23e9e8e7' font-family='Arimo' font-size='16'%3ESample Image%3C/text%3E%3C/svg%3E"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"A sample SVG image"</span> <span class="na">width</span><span class="o">=</span><span class="s">"200"</span> <span class="na">height</span><span class="o">=</span><span class="s">"100"</span><span class="p">&gt;</span>
@@ -208,18 +263,18 @@ thdocs<span class="w"> </span>build<span class="w"> </span>--strict
 </section>
 <section id="horizontal-rule">
 <h2>Horizontal Rule<a class="headerlink" href="#horizontal-rule" title="Link to this heading">¶</a></h2>
-<p>This section demonstrates a <span class="target" id="index-16"></span>Horizontal Rule.</p>
+<p>This section demonstrates a <span class="target" id="index-17"></span>Horizontal Rule.</p>
 <p>A horizontal rule divides sections visually:</p>
 </section>
 <hr class="docutils" />
 <section id="superscript-and-subscript">
 <h2>Superscript and Subscript<a class="headerlink" href="#superscript-and-subscript" title="Link to this heading">¶</a></h2>
-<p>This section demonstrates <span class="target" id="index-17"></span>Superscript and Subscript.</p>
+<p>This section demonstrates <span class="target" id="index-18"></span>Superscript and Subscript.</p>
 <p>The chemical formula H<sub>2</sub>O uses subscript. E = mc<sup>2</sup> uses superscript.</p>
 </section>
 <section id="thai-text">
 <h2>Thai Text<a class="headerlink" href="#thai-text" title="Link to this heading">¶</a></h2>
-<p>This section demonstrates <span class="target" id="index-18"></span>Thai Text rendering.</p>
+<p>This section demonstrates <span class="target" id="index-19"></span>Thai Text rendering.</p>
 <p>นี่คือข้อความภาษาไทย — ทดสอบการแสดงผลฟอนต์ภาษาไทยใน thdocs ด้วย Sarabun ซึ่งรองรับภาษาไทยอย่างสมบูรณ์</p>
 </section>
 <section id="summary">
@@ -233,7 +288,8 @@ thdocs<span class="w"> </span>build<span class="w"> </span>--strict
 <li><p>✅ Blockquotes</p></li>
 <li><p>✅ Fenced code blocks with syntax highlighting</p></li>
 <li><p>✅ Tables with headers</p></li>
-<li><p>✅ MyST admonitions (note, warning)</p></li>
+<li><p>✅ Definition lists</p></li>
+<li><p>✅ MyST admonitions (note, warning, tip, see also, important, danger, custom title, collapsible)</p></li>
 <li><p>✅ HTML <code class="docutils literal notranslate"><span class="pre">&lt;kbd&gt;</span></code> elements</p></li>
 <li><p>✅ HTML <code class="docutils literal notranslate"><span class="pre">&lt;details&gt;&lt;summary&gt;</span></code> blocks</p></li>
 <li><p>✅ Images with captions (via <code class="docutils literal notranslate"><span class="pre">&lt;figure&gt;</span></code>)</p></li>
@@ -282,8 +338,15 @@ thdocs<span class="w"> </span>build<span class="w"> </span>--strict
 <li><a class="reference internal" href="#admonitions">Admonitions</a><ul>
 <li><a class="reference internal" href="#note">Note</a></li>
 <li><a class="reference internal" href="#warning">Warning</a></li>
+<li><a class="reference internal" href="#tip">Tip</a></li>
+<li><a class="reference internal" href="#see-also">See also</a></li>
+<li><a class="reference internal" href="#important">Important</a></li>
+<li><a class="reference internal" href="#danger">Danger</a></li>
+<li><a class="reference internal" href="#custom-title">Custom title</a></li>
+<li><a class="reference internal" href="#collapsible">Collapsible</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#definition-lists">Definition Lists</a></li>
 <li><a class="reference internal" href="#keyboard-input">Keyboard Input</a></li>
 <li><a class="reference internal" href="#details-summary">Details / Summary</a></li>
 <li><a class="reference internal" href="#images-and-figures">Images and Figures</a></li>
@@ -319,6 +382,7 @@ thdocs<span class="w"> </span>build<span class="w"> </span>--strict
 <li class="toctree-l2"><a class="reference internal" href="#code-blocks">Code Blocks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#table">Table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#admonitions">Admonitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#definition-lists">Definition Lists</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#keyboard-input">Keyboard Input</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#details-summary">Details / Summary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#images-and-figures">Images and Figures</a></li>

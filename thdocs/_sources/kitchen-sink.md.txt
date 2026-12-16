@@ -108,6 +108,62 @@ This section demonstrates a {index}`Warning` admonition.
 This is a warning admonition. Use warnings to highlight important cautions or gotchas.
 ```
 
+### Tip
+
+```{tip}
+This is a tip admonition. Use tips for shortcuts and good habits.
+```
+
+### See also
+
+```{seealso}
+{doc}`configuration` lists every setting in `thdocs.toml`.
+```
+
+### Important
+
+```{important}
+This is an important admonition. Use it for things readers must not miss.
+```
+
+### Danger
+
+```{danger}
+This is a danger admonition. Use it when a step can lose data.
+```
+
+### Custom title
+
+```{admonition} Pro tip
+:class: tip
+
+The title of this admonition is set by hand.
+```
+
+### Collapsible
+
+```{admonition} Advanced configuration
+:class: note
+:collapsible: closed
+
+This admonition is hidden until the reader expands it.
+```
+
+## Definition Lists
+
+This section demonstrates {index}`Definition Lists`.
+
+`[site].title`
+:   The project title. Used as the page `<title>` prefix and the site header.
+
+    **Required.** The build fails without it.
+
+`[site].author`
+:   The author or organization name, shown in the footer.
+
+Plain term
+:   A term without code formatting.
+
 ## Keyboard Input
 
 This section demonstrates {index}`Keyboard Input`.
@@ -175,7 +231,8 @@ This page demonstrates:
 - ✅ Blockquotes
 - ✅ Fenced code blocks with syntax highlighting
 - ✅ Tables with headers
-- ✅ MyST admonitions (note, warning)
+- ✅ Definition lists
+- ✅ MyST admonitions (note, warning, tip, see also, important, danger, custom title, collapsible)
 - ✅ HTML `<kbd>` elements
 - ✅ HTML `<details><summary>` blocks
 - ✅ Images with captions (via `<figure>`)
