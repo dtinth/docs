@@ -87,7 +87,14 @@
 <li><p><strong>Auto-detect</strong> — if <code class="docutils literal notranslate"><span class="pre">version</span></code> is omitted and <code class="docutils literal notranslate"><span class="pre">package.json</span></code> exists in the project root, the <code class="docutils literal notranslate"><span class="pre">&quot;version&quot;</span></code> field is read automatically.</p></li>
 </ol>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">[review].project</span></code></dt><dd><p id="index-4"><a class="reference external" href="https://github.com/dtinth/docs-review">docs-review</a> adds a <strong>💬 Review</strong> button to every page that lets signed-in reviewers highlight text and leave comments or suggested edits. This is the project id in docs-review’s Grist document, where the comments are stored.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">[site].exclude</span></code></dt><dd><p id="index-4">Files in the docs folder to leave out of the build, as a list of glob patterns relative to that folder. A file that matches gets no page, no web address and no place in the PDF.</p>
+<p>Optional. Defaults to an empty list. Use it for Markdown that lives next to the docs but isn’t for readers, such as architecture decision records:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">exclude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"adr/**"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Remove any toctree entry or link that points at an excluded page, or the build warns about it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[review].project</span></code></dt><dd><p id="index-5"><a class="reference external" href="https://github.com/dtinth/docs-review">docs-review</a> adds a <strong>💬 Review</strong> button to every page that lets signed-in reviewers highlight text and leave comments or suggested edits. This is the project id in docs-review’s Grist document, where the comments are stored.</p>
 <p>Optional. Defaults to the GitHub repository, as <code class="docutils literal notranslate"><span class="pre">owner/repo</span></code>, so every project built on GitHub Actions gets the button on its pull request previews without any configuration. The project still needs a row in docs-review’s Projects table before anyone can sign in.</p>
 <p>Each page gets a <code class="docutils literal notranslate"><span class="pre">docs-review:page</span></code> id (its document name, such as <code class="docutils literal notranslate"><span class="pre">guide/setup</span></code>), so comments follow a page between production and PR previews. Builds on GitHub Actions also record where they came from: <code class="docutils literal notranslate"><span class="pre">pr-&lt;number&gt;</span></code> and the PR’s head commit for pull requests, <code class="docutils literal notranslate"><span class="pre">prod</span></code> and the pushed commit otherwise. The PDF never includes the widget.</p>
 </dd>

@@ -50,6 +50,20 @@ version = "1.0.0"
        ```
     3. **Auto-detect** — if `version` is omitted and `package.json` exists in the project root, the `"version"` field is read automatically.
 
+`[site].exclude`
+:   ```{index} exclude (config)
+    ```
+
+    Files in the docs folder to leave out of the build, as a list of glob patterns relative to that folder. A file that matches gets no page, no web address and no place in the PDF.
+
+    Optional. Defaults to an empty list. Use it for Markdown that lives next to the docs but isn't for readers, such as architecture decision records:
+
+    ```toml
+    exclude = ["adr/**"]
+    ```
+
+    Remove any toctree entry or link that points at an excluded page, or the build warns about it.
+
 `[review].project`
 :   ```{index} review (config); docs-review
     ```
